@@ -3,7 +3,7 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { CATEGORIES } from '@/data/categories';
 import { Category, CategoryId } from '@/types';
-import { ChevronLeft, ChevronRight, MoveHorizontal } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './CategoryFilter.module.css';
 
 interface CategoryFilterProps {
@@ -98,7 +98,7 @@ export function CategoryFilter({
     el.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
   };
 
-  const handleThumbMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -115,20 +115,22 @@ export function CategoryFilter({
 
     setIsDragging(true);
 
-    const handleMouseMove = (moveEvent: MouseEvent) => {
+    const handlePointerMove = (moveEvent: PointerEvent) => {
       const deltaX = moveEvent.clientX - startX;
       const scrollDelta = (deltaX / availableTrackPx) * maxScroll;
       el.scrollLeft = Math.max(0, Math.min(maxScroll, startScrollLeft + scrollDelta));
     };
 
-    const handleMouseUp = () => {
+    const handlePointerUp = () => {
       setIsDragging(false);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
   };
 
   const handleScroll = (direction: 'left' | 'right') => {
@@ -238,60 +240,48 @@ export function CategoryFilter({
         </div>
 
         {scrollState.hasOverflow && (
-          <>
-            <div className={styles.desktopScrollbarSection}>
-              <div className={styles.scrollbarControlRow}>
-                <button
-                  type="button"
-                  onClick={() => handleScroll('left')}
-                  disabled={!scrollState.canScrollLeft}
-                  className={styles.barEndBtn}
-                  aria-label="Rolar categorias para a esquerda"
-                >
-                  <ChevronLeft size={13} strokeWidth={2.2} aria-hidden="true" />
-                </button>
+          <div className={styles.desktopScrollbarSection}>
+            <div className={styles.scrollbarControlRow}>
+              <button
+                type="button"
+                onClick={() => handleScroll('left')}
+                disabled={!scrollState.canScrollLeft}
+                className={styles.barEndBtn}
+                aria-label="Rolar categorias para a esquerda"
+              >
+                <ChevronLeft size={13} strokeWidth={2.2} aria-hidden="true" />
+              </button>
 
+              <div
+                ref={trackRef}
+                onClick={handleTrackClick}
+                className={styles.customScrollbarTrack}
+                title="Clique ou arraste para navegar entre as categorias"
+                role="presentation"
+              >
+                <div className={styles.customScrollbarLine} />
                 <div
-                  ref={trackRef}
-                  onClick={handleTrackClick}
-                  className={styles.customScrollbarTrack}
-                  title="Clique ou arraste para navegar entre as categorias"
-                  role="presentation"
-                >
-                  <div className={styles.customScrollbarLine} />
-                  <div
-                    onMouseDown={handleThumbMouseDown}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`${styles.customScrollbarThumb} ${isDragging ? styles.customScrollbarThumbDragging : ''}`}
-                    style={{
-                      width: `${scrollState.thumbWidthPct}%`,
-                      left: `${scrollState.thumbLeftPct}%`,
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleScroll('right')}
-                  disabled={!scrollState.canScrollRight}
-                  className={styles.barEndBtn}
-                  aria-label="Rolar categorias para a direita"
-                >
-                  <ChevronRight size={13} strokeWidth={2.2} aria-hidden="true" />
-                </button>
+                  onPointerDown={handleThumbPointerDown}
+                  onClick={(e) => e.stopPropagation()}
+                  className={`${styles.customScrollbarThumb} ${isDragging ? styles.customScrollbarThumbDragging : ''}`}
+                  style={{
+                    width: `${scrollState.thumbWidthPct}%`,
+                    left: `${scrollState.thumbLeftPct}%`,
+                  }}
+                />
               </div>
 
-              <div className={styles.scrollHintDesktop}>
-                <MoveHorizontal size={12} strokeWidth={2} aria-hidden="true" />
-                <span>Arraste a barra para navegar as categorias</span>
-              </div>
+              <button
+                type="button"
+                onClick={() => handleScroll('right')}
+                disabled={!scrollState.canScrollRight}
+                className={styles.barEndBtn}
+                aria-label="Rolar categorias para a direita"
+              >
+                <ChevronRight size={13} strokeWidth={2.2} aria-hidden="true" />
+              </button>
             </div>
-
-            <div className={styles.scrollHintMobile}>
-              <MoveHorizontal size={12} strokeWidth={2} aria-hidden="true" />
-              <span>Deslize para navegar as categorias</span>
-            </div>
-          </>
+          </div>
         )}
       </div>
     </div>

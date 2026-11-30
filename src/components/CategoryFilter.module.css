@@ -127,7 +127,10 @@
 }
 
 .desktopScrollbarSection {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.2rem;
 }
 
 .scrollbarControlRow {
@@ -143,7 +146,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #6D4C3D;
+  color: #6d4c3d;
   cursor: pointer;
   flex-shrink: 0;
   transition:
@@ -156,7 +159,7 @@
 }
 
 .barEndBtn:disabled {
-  color: #9E9084;
+  color: #9e9084;
   opacity: 0.75;
   cursor: default;
 }
@@ -164,11 +167,12 @@
 .customScrollbarTrack {
   position: relative;
   flex: 1;
-  height: 14px;
+  height: 18px;
   display: flex;
   align-items: center;
   cursor: pointer;
   user-select: none;
+  touch-action: none;
 }
 
 .customScrollbarLine {
@@ -191,6 +195,7 @@
   border-radius: 9999px;
   background-color: rgba(109, 76, 61, 0.45);
   cursor: grab;
+  touch-action: none;
   transition:
     background-color 0.15s ease,
     height 0.15s ease;
@@ -206,43 +211,6 @@
   background-color: #6d4c3d;
   height: 6px;
   cursor: grabbing;
-}
-
-.scrollHintDesktop,
-.scrollHintMobile {
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  margin-top: 0.2rem;
-  font-size: 0.7rem;
-  color: #9e9084;
-  user-select: none;
-}
-
-.scrollHintDesktop {
-  display: none;
-}
-
-.scrollHintMobile {
-  display: flex;
-  margin-top: 0.375rem;
-}
-
-@media (min-width: 768px) {
-  .desktopScrollbarSection {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 0.2rem;
-  }
-
-  .scrollHintDesktop {
-    display: flex;
-  }
-
-  .scrollHintMobile {
-    display: none;
-  }
 }
 
 .categoryButton {
