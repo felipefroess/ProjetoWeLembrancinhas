@@ -289,7 +289,7 @@ export function CategoryFilter({
 
             <div className={styles.scrollHintMobile}>
               <MoveHorizontal size={12} strokeWidth={2} aria-hidden="true" />
-              <span>Deslize para ver todas as categorias</span>
+              <span>Deslize para navegar as categorias</span>
             </div>
           </>
         )}
