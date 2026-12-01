@@ -78,27 +78,20 @@ export function ProductModal() {
 
     if (isCustomizingModalOpen && product) {
       wasModalOpenRef.current = true;
-      const url = new URL(window.location.href);
-      url.searchParams.set('produto', product.id);
-      if (selectedVariation?.name) {
-        url.searchParams.set('modelo', selectedVariation.name);
-      } else {
-        url.searchParams.delete('modelo');
-      }
-      window.history.replaceState(null, '', url.toString());
+      const targetPath = `/produto/${encodeURIComponent(product.id)}${
+        selectedVariation?.name ? `?modelo=${encodeURIComponent(selectedVariation.name)}` : ''
+      }`;
+      window.history.replaceState(null, '', targetPath);
     } else if (wasModalOpenRef.current) {
       wasModalOpenRef.current = false;
-      const url = new URL(window.location.href);
-      url.searchParams.delete('produto');
-      url.searchParams.delete('modelo');
-      window.history.replaceState(null, '', url.toString());
+      window.history.replaceState(null, '', '/');
     }
   }, [isCustomizingModalOpen, product, selectedVariation]);
 
   const handleShareProduct = async () => {
     if (!product || typeof window === 'undefined') return;
-    const shareUrl = `${window.location.origin}/?produto=${encodeURIComponent(product.id)}${
-      selectedVariation?.name ? `&modelo=${encodeURIComponent(selectedVariation.name)}` : ''
+    const shareUrl = `${window.location.origin}/produto/${encodeURIComponent(product.id)}${
+      selectedVariation?.name ? `?modelo=${encodeURIComponent(selectedVariation.name)}` : ''
     }`;
 
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -459,16 +452,17 @@ export function ProductModal() {
                   onTouchStart={handleTouchStart}
                   onTouchMove={handleTouchMove}
                   onTouchEnd={handleTouchEnd}
-                  onDoubleClick={handleDoubleClick}
                   style={{
-                    cursor: scale > 1 ? (isDraggingRef.current ? 'grabbing' : 'grab') : 'zoom-in'
+                    cursor: scale > 1 ? (isDraggingRef.current ? 'grabbing' : 'grab') : 'default'
                   }}
                 >
                   <img
                     src={selectedImage || product.image}
                     alt={product.name}
                     className={styles.productMainImg}
+                    onDoubleClick={handleDoubleClick}
                     style={{
+                      cursor: scale > 1 ? (isDraggingRef.current ? 'grabbing' : 'grab') : 'zoom-in',
                       transform: `scale(${scale}) translate(${position.x / scale}px, ${position.y / scale}px)`,
                       transition: scale === 1 ? 'transform 0.25s ease' : 'none',
                     }}
@@ -480,6 +474,7 @@ export function ProductModal() {
                       <button
                         type="button"
                         onClick={handlePrevImage}
+                        onDoubleClick={(e) => e.stopPropagation()}
                         className={styles.navArrowLeft}
                         aria-label="Foto anterior"
                         title="Foto anterior"
@@ -490,6 +485,7 @@ export function ProductModal() {
                       <button
                         type="button"
                         onClick={handleNextImage}
+                        onDoubleClick={(e) => e.stopPropagation()}
                         className={styles.navArrowRight}
                         aria-label="Próxima foto"
                         title="Próxima foto"
@@ -520,7 +516,7 @@ export function ProductModal() {
                   ) : (
                     <div className={styles.zoomHintPill}>
                       <ZoomIn size={12} />
-                      <span>Scroll ou pinça para zoom</span>
+                      <span>Dê um zoom</span>
                     </div>
                   )}
                 </div>

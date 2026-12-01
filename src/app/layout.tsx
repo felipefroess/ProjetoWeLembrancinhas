@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Playfair_Display, Dancing_Script, Lora } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
@@ -164,7 +165,9 @@ export default async function RootLayout({
       <body suppressHydrationWarning>
         <StoreSettingsProvider initialSettings={initialSettings}>
           <CartProvider>
-            <AnalyticsTracker />
+            <Suspense fallback={null}>
+              <AnalyticsTracker />
+            </Suspense>
             {children}
           </CartProvider>
         </StoreSettingsProvider>

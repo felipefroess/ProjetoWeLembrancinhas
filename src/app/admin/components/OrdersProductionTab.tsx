@@ -1797,7 +1797,7 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
                                 <h5 className={styles.modalItemTitle}>{it.product?.name}</h5>
                                 {it.product?.id && (
                                   <a
-                                    href={`/?produto=${encodeURIComponent(it.product.id)}${cust.variation ? `&modelo=${encodeURIComponent(cust.variation)}` : ''}`}
+                                    href={`/produto/${encodeURIComponent(it.product.id)}${cust.variation ? `?modelo=${encodeURIComponent(cust.variation)}` : ''}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title="Abrir publicação deste produto na loja"
