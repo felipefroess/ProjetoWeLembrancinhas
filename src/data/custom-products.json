@@ -775,5 +775,30 @@
       ]
     },
     "popular": true
+  },
+  {
+    "id": "asdasd-7675",
+    "name": "asDasd",
+    "category": "aaaaaaaaaaaaaaa",
+    "description": "ASDasd",
+    "price": 15,
+    "unit": "unidade",
+    "leadTimeDays": 5,
+    "minQuantity": 1,
+    "image": "/images/placeholder.jpg",
+    "images": [
+      "/images/placeholder.jpg"
+    ],
+    "customizationSettings": {
+      "allowChildName": true,
+      "childNameRequired": true,
+      "childNameLabel": "Nome na Lembrancinha",
+      "allowRibbonColors": false,
+      "ribbonColorRequired": false,
+      "ribbonColors": [],
+      "allowNotes": true
+    },
+    "popular": true,
+    "isBestSeller": false
   }
 ]

@@ -15,6 +15,7 @@ import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { STORE_CONFIG, PRODUCTS } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
 import { Product, Category, CategoryId } from '@/types';
+import { matchesProductSearch, normalizeSearchText } from '@/lib/search';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -63,19 +64,14 @@ export function Header({
   }, [categories]);
 
   const { matchedProducts, totalMatches } = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = normalizeSearchText(searchQuery);
     if (!q) {
       return { matchedProducts: [], totalMatches: 0 };
     }
 
     const matches = products.filter((p) => {
-      const nameMatch = p.name.toLowerCase().includes(q);
-      const descMatch = p.description.toLowerCase().includes(q);
       const categoryName = categoryNameMap.get(p.category) || '';
-      const categoryMatch = categoryName.toLowerCase().includes(q);
-      const variationsMatch = p.variations?.some((v) => v.name.toLowerCase().includes(q));
-
-      return nameMatch || descMatch || categoryMatch || variationsMatch;
+      return matchesProductSearch(p, q, categoryName);
     });
 
     return {
@@ -85,10 +81,10 @@ export function Header({
   }, [products, searchQuery, categoryNameMap]);
 
   const matchedCategories = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = normalizeSearchText(searchQuery);
     if (!q) return [];
     return categories
-      .filter((c) => c.id !== 'todos' && c.name.toLowerCase().includes(q))
+      .filter((c) => c.id !== 'todos' && normalizeSearchText(c.name).includes(q))
       .slice(0, 3);
   }, [categories, searchQuery]);
 

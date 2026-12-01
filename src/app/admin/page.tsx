@@ -327,7 +327,19 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const refreshCategories = async () => {
+    try {
+      const res = await fetch(`/api/admin/categories?t=${Date.now()}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.categories)) {
+        setCategories(data.categories);
+      }
+    } catch {
+    }
+  };
+
   const handleOpenCreateModal = () => {
+    refreshCategories();
     setEditingProductId(null);
     setModalTab('basico');
     setName('');
@@ -364,6 +376,7 @@ export default function AdminDashboardPage() {
   };
 
   const handleOpenEditProduct = (product: Product) => {
+    refreshCategories();
     setEditingProductId(product.id);
     setName(product.name || '');
     setCategoryId(product.category || 'natal');
@@ -740,7 +753,14 @@ export default function AdminDashboardPage() {
       const parsedMinQty = parseInt(minQuantity, 10) || 1;
 
       const finalCategory = isCreatingNewCategory
-        ? newCategoryName.toLowerCase().replace(/[^a-z0-9]/g, '-')
+        ? newCategoryName
+            .trim()
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '')
         : categoryId;
 
       const ribbonColorsList = allowRibbonColors
@@ -890,6 +910,22 @@ export default function AdminDashboardPage() {
 
       const data = await res.json();
       if (data.success) {
+        if (Array.isArray(data.categories)) {
+          setCategories(data.categories);
+        } else if (isCreatingNewCategory && newCategoryName.trim()) {
+          setCategories((prev) => {
+            if (prev.some((c) => c.id === finalCategory)) return prev;
+            return [
+              ...prev,
+              {
+                id: finalCategory,
+                name: newCategoryName.trim(),
+                description: `Produtos da categoria ${newCategoryName.trim()}`,
+              },
+            ];
+          });
+          refreshCategories();
+        }
         if (isBestSeller) {
           setProducts((prev) => {
             const exists = prev.some((p) => p.id === data.product.id);
@@ -905,6 +941,8 @@ export default function AdminDashboardPage() {
           setProducts((prev) => [...prev, data.product]);
         }
         handleCloseModal();
+        setIsCreatingNewCategory(false);
+        setNewCategoryName('');
         setName('');
         setDescription('');
         setMainImage('');

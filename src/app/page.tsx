@@ -18,6 +18,7 @@ import {
   getSeasonalTopProductId,
 } from "@/lib/seasonalEvents";
 import { Category, CategoryId, Product } from "@/types";
+import { matchesProductSearch } from "@/lib/search";
 import { PackageSearch } from "lucide-react";
 import styles from "./Home.module.css";
 
@@ -130,11 +131,8 @@ export default function HomePage() {
       const matchesCategory =
         selectedCategory === "todos" || product.category === selectedCategory;
 
-      const query = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !query ||
-        product.name.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query);
+      const categoryName = categoryNameMap.get(product.category) || "";
+      const matchesSearch = matchesProductSearch(product, searchQuery, categoryName);
 
       return matchesCategory && matchesSearch;
     });

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isAuthenticated } from '@/lib/auth';
-import { getAllProducts, saveProduct, deleteProduct, saveCategory } from '@/lib/productsStore';
+import { getAllProducts, saveProduct, deleteProduct, saveCategory, getAllCategories } from '@/lib/productsStore';
 import { Product } from '@/types';
 
 export async function GET() {
@@ -34,12 +34,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'Campos obrigatórios ausentes' }, { status: 400 });
     }
 
+    let updatedCategories = undefined;
     if (body.newCategoryName) {
       await saveCategory({
         id: product.category,
         name: body.newCategoryName,
         description: `Produtos da categoria ${body.newCategoryName}`,
       });
+      updatedCategories = await getAllCategories();
     }
 
     if (product.isBestSeller) {
@@ -52,7 +54,11 @@ export async function POST(request: Request) {
     }
 
     const saved = await saveProduct(product);
-    return NextResponse.json({ success: true, product: saved });
+    return NextResponse.json({
+      success: true,
+      product: saved,
+      ...(updatedCategories ? { categories: updatedCategories } : {}),
+    });
   } catch (error) {
     console.error('Erro ao salvar produto:', error);
     return NextResponse.json({ success: false, error: 'Erro ao processar dados do produto' }, { status: 500 });
