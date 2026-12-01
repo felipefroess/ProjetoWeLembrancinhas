@@ -32,12 +32,17 @@ function formatProductPrice(product: Product): string {
     ?.map((v) => (typeof v.price === 'number' ? v.price : parseFloat(String(v.price || 0))))
     .filter((p): p is number => typeof p === 'number' && !isNaN(p) && p > 0);
   const hasVariations = variationPrices && variationPrices.length > 0;
+  const hasVaryingPrices = Boolean(
+    variationPrices &&
+      variationPrices.length > 1 &&
+      Math.min(...variationPrices) !== Math.max(...variationPrices)
+  );
   const minPrice = hasVariations ? Math.min(...variationPrices) : rawPrice;
   const formatted = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   }).format(Number(minPrice) || 0);
-  return hasVariations && variationPrices.length > 1 ? `A partir de ${formatted}` : formatted;
+  return hasVaryingPrices ? `A partir de ${formatted}` : formatted;
 }
 
 export function Header({

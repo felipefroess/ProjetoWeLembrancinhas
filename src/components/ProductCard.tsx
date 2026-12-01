@@ -39,7 +39,9 @@ export function ProductCard({ product, isMostRequested, categoryName }: ProductC
     .filter((p): p is number => typeof p === 'number' && !isNaN(p) && p > 0);
 
   const minPrice = variationPrices.length > 0 ? Math.min(...variationPrices) : rawProductPrice;
-  const hasVaryingPrices = variationPrices.length > 0 && (Math.min(...variationPrices) !== Math.max(...variationPrices, rawProductPrice));
+  const hasVaryingPrices =
+    variationPrices.length > 1 &&
+    Math.min(...variationPrices) !== Math.max(...variationPrices);
 
   const displayPrice = selectedVariation && typeof selectedVariation.price === 'number' && selectedVariation.price > 0
     ? selectedVariation.price
