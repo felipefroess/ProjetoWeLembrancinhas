@@ -154,6 +154,12 @@ export function StorefrontHome({
     return sortCategoriesBySeasonalProximity(categoriesList, clientDate);
   }, [categoriesList, clientDate]);
 
+  const categoryOrderMap = useMemo(() => {
+    const map = new Map<string, number>();
+    sortedCategories.forEach((c, idx) => map.set(c.id, idx));
+    return map;
+  }, [sortedCategories]);
+
   const filteredProducts = useMemo(() => {
     const list = productsList.filter((product) => {
       const matchesCategory =
@@ -172,9 +178,18 @@ export function StorefrontHome({
         if (a.id === bestSellerId) return -1;
         if (b.id === bestSellerId) return 1;
       }
+
+      if (selectedCategory === "todos") {
+        const orderA = categoryOrderMap.get(a.category) ?? Number.MAX_SAFE_INTEGER;
+        const orderB = categoryOrderMap.get(b.category) ?? Number.MAX_SAFE_INTEGER;
+        if (orderA !== orderB) {
+          return orderA - orderB;
+        }
+      }
+
       return a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" });
     });
-  }, [productsList, selectedCategory, searchQuery, categoryNameMap]);
+  }, [productsList, selectedCategory, searchQuery, categoryNameMap, categoryOrderMap]);
 
   const gridClass =
     filteredProducts.length === 1
