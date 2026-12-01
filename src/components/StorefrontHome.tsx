@@ -15,9 +15,7 @@ import { PRODUCTS } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
 import {
   sortCategoriesBySeasonalProximity,
-  sortProductsBySeasonalProximity,
   getSeasonalTopProductId,
-  groupRelatedProducts,
 } from "@/lib/seasonalEvents";
 import { Category, CategoryId, Product } from "@/types";
 import { matchesProductSearch } from "@/lib/search";
@@ -167,24 +165,16 @@ export function StorefrontHome({
       return matchesCategory && matchesSearch;
     });
 
-    let sortedList: Product[];
-    if (selectedCategory === "todos") {
-      sortedList = sortProductsBySeasonalProximity(list, categoryNameMap, clientDate);
-    } else {
-      sortedList = [...list];
-    }
-
     const bestSellerId = productsList.find((p) => p.isBestSeller)?.id;
-    if (bestSellerId) {
-      sortedList.sort((a, b) => {
+
+    return [...list].sort((a, b) => {
+      if (bestSellerId) {
         if (a.id === bestSellerId) return -1;
         if (b.id === bestSellerId) return 1;
-        return 0;
-      });
-    }
-
-    return groupRelatedProducts(sortedList);
-  }, [productsList, selectedCategory, searchQuery, categoryNameMap, clientDate]);
+      }
+      return a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" });
+    });
+  }, [productsList, selectedCategory, searchQuery, categoryNameMap]);
 
   const gridClass =
     filteredProducts.length === 1
