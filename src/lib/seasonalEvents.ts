@@ -268,7 +268,7 @@ export function getSeasonalTopProductId(
   return fallback ? fallback.id : null;
 }
 
-function getProductBaseGroupKey(product: Product): string {
+function getProductGroupKeys(product: Product): { familyKey: string; subKey: string } {
   let key = normalizeSearchText(product.name);
 
   key = key
@@ -282,30 +282,48 @@ function getProductBaseGroupKey(product: Product): string {
     .filter(Boolean)
     .map((w) => (w.length > 3 && w.endsWith('s') && !/(is|us|ss)$/.test(w) ? w.slice(0, -1) : w));
 
-  return `${product.category}::${words.join(' ') || normalizeSearchText(product.name)}`;
+  const baseName = words.join(' ') || normalizeSearchText(product.name);
+  const subKey = `${product.category}::${baseName}`;
+  const familyKey = words[0] === 'caixa' ? `${product.category}::familia:caixa` : subKey;
+
+  return { familyKey, subKey };
 }
 
 /**
- * Groups variants of the same product (e.g. "Caixas Milk 3D" and "Caixas Milk Simples",
- * "Kit Colorir" and "Kit Colorir com Sacolinha") side-by-side while preserving
- * the first-seen order of each group.
+ * Groups variants and same-line items (e.g. "Caixas Milk 3D", "Caixas Milk Simples",
+ * "Caixas Sextavadas"; "Kit Colorir" and "Kit Colorir com Sacolinha") side-by-side
+ * while preserving the first-seen order of each group.
  */
 export function groupRelatedProducts(products: Product[]): Product[] {
   if (products.length <= 1) return products;
 
-  const groups = new Map<string, Product[]>();
-  const orderedKeys: string[] = [];
+  const families = new Map<string, { subOrder: string[]; subs: Map<string, Product[]> }>();
+  const familyOrder: string[] = [];
 
   for (const product of products) {
-    const groupKey = getProductBaseGroupKey(product);
-    const existing = groups.get(groupKey);
-    if (existing) {
-      existing.push(product);
+    const { familyKey, subKey } = getProductGroupKeys(product);
+    let family = families.get(familyKey);
+    if (!family) {
+      family = { subOrder: [], subs: new Map() };
+      families.set(familyKey, family);
+      familyOrder.push(familyKey);
+    }
+
+    const subList = family.subs.get(subKey);
+    if (subList) {
+      subList.push(product);
     } else {
-      groups.set(groupKey, [product]);
-      orderedKeys.push(groupKey);
+      family.subs.set(subKey, [product]);
+      family.subOrder.push(subKey);
     }
   }
 
-  return orderedKeys.flatMap((key) => groups.get(key) || []);
+  const result: Product[] = [];
+  for (const fKey of familyOrder) {
+    const family = families.get(fKey)!;
+    for (const sKey of family.subOrder) {
+      result.push(...(family.subs.get(sKey) || []));
+    }
+  }
+  return result;
 }
