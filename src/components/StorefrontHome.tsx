@@ -17,6 +17,7 @@ import {
   sortCategoriesBySeasonalProximity,
   sortProductsBySeasonalProximity,
   getSeasonalTopProductId,
+  groupRelatedProducts,
 } from "@/lib/seasonalEvents";
 import { Category, CategoryId, Product } from "@/types";
 import { matchesProductSearch } from "@/lib/search";
@@ -182,7 +183,7 @@ export function StorefrontHome({
       });
     }
 
-    return sortedList;
+    return groupRelatedProducts(sortedList);
   }, [productsList, selectedCategory, searchQuery, categoryNameMap, clientDate]);
 
   const gridClass =

@@ -1,4 +1,5 @@
 import { Category, Product } from '@/types';
+import { normalizeSearchText } from '@/lib/search';
 
 export interface SeasonalEventDefinition {
   id: string;
@@ -265,4 +266,46 @@ export function getSeasonalTopProductId(
 
   const fallback = products.find((p) => p.featured) || products[0];
   return fallback ? fallback.id : null;
+}
+
+function getProductBaseGroupKey(product: Product): string {
+  let key = normalizeSearchText(product.name);
+
+  key = key
+    .replace(/\b(com|sem|c\/|s\/)\s+(sacolinhas?|sacolas?|lacos?|tags?|caixas?|apliques?|tampas?|alcas?|fitas?)\b/g, ' ')
+    .replace(/\b(de\s+luxo|3d|simples|luxo|premium|basicos?|basicas?|tradicional|tradicionais|economicos?|economicas?|personalizados?|personalizadas?)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const words = key
+    .split(' ')
+    .filter(Boolean)
+    .map((w) => (w.length > 3 && w.endsWith('s') && !/(is|us|ss)$/.test(w) ? w.slice(0, -1) : w));
+
+  return `${product.category}::${words.join(' ') || normalizeSearchText(product.name)}`;
+}
+
+/**
+ * Groups variants of the same product (e.g. "Caixas Milk 3D" and "Caixas Milk Simples",
+ * "Kit Colorir" and "Kit Colorir com Sacolinha") side-by-side while preserving
+ * the first-seen order of each group.
+ */
+export function groupRelatedProducts(products: Product[]): Product[] {
+  if (products.length <= 1) return products;
+
+  const groups = new Map<string, Product[]>();
+  const orderedKeys: string[] = [];
+
+  for (const product of products) {
+    const groupKey = getProductBaseGroupKey(product);
+    const existing = groups.get(groupKey);
+    if (existing) {
+      existing.push(product);
+    } else {
+      groups.set(groupKey, [product]);
+      orderedKeys.push(groupKey);
+    }
+  }
+
+  return orderedKeys.flatMap((key) => groups.get(key) || []);
 }
