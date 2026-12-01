@@ -1767,6 +1767,22 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
                   {selectedOrder.items && selectedOrder.items.length > 0 ? (
                     selectedOrder.items.map((it: any, idx: number) => {
                       const cust = it.customization || {};
+                      const cs = it.product?.customizationSettings;
+                      const targetVars = Array.isArray(cs?.childNameTargetVariations)
+                        ? cs.childNameTargetVariations
+                        : [];
+                      const variationObj =
+                        cust.variation && Array.isArray(it.product?.variations)
+                          ? it.product.variations.find((v: any) => v.name === cust.variation)
+                          : undefined;
+                      const matchesChildNameVariation =
+                        targetVars.length === 0 ||
+                        (variationObj
+                          ? targetVars.includes(variationObj.id) || targetVars.includes(variationObj.name)
+                          : Boolean(cust.variation && targetVars.includes(cust.variation)));
+                      const showChildNameField =
+                        Boolean(cust.childName) ||
+                        (cs?.allowChildName !== false && matchesChildNameVariation);
 
                       return (
                         <div key={idx} className={styles.modalItemCard}>
@@ -1825,12 +1841,16 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
                               </span>
                             </div>
 
-                            <div className={styles.specBox}>
-                              <span className={styles.specLabel}>Nome na Lembrancinha</span>
-                              <span className={`${styles.specValue} ${cust.childName ? styles.specValueHighlight : ''}`}>
-                                {cust.childName || 'Não especificado'}
-                              </span>
-                            </div>
+                            {showChildNameField && (
+                              <div className={styles.specBox}>
+                                <span className={styles.specLabel}>
+                                  {cs?.childNameLabel || 'Nome na Lembrancinha'}
+                                </span>
+                                <span className={`${styles.specValue} ${cust.childName ? styles.specValueHighlight : ''}`}>
+                                  {cust.childName || 'Não especificado'}
+                                </span>
+                              </div>
+                            )}
 
                             <div className={styles.specBox}>
                               <span className={styles.specLabel}>Data do Evento / Aniversário</span>

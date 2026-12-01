@@ -84,6 +84,10 @@ export function CheckoutModal() {
 
   React.useEffect(() => {
     if (isCheckoutOpen) {
+      if (items.length > 0 && isSent) {
+        setIsSent(false);
+        setSentWhatsAppUrl('');
+      }
       fetch('/api/store-status')
         .then((res) => res.json())
         .then((data) => {
@@ -93,7 +97,7 @@ export function CheckoutModal() {
         })
         .catch(() => {});
     }
-  }, [isCheckoutOpen]);
+  }, [isCheckoutOpen, items.length, isSent]);
 
   if (!isCheckoutOpen) return null;
 
@@ -383,10 +387,15 @@ export function CheckoutModal() {
     });
   };
 
+  const handleClose = () => {
+    setIsSent(false);
+    setSentWhatsAppUrl('');
+    closeCheckout();
+  };
+
   const handleFinish = () => {
     clearCart();
-    setIsSent(false);
-    closeCheckout();
+    handleClose();
   };
 
   return (
@@ -400,7 +409,7 @@ export function CheckoutModal() {
             Finalizar Pedido via WhatsApp
           </h3>
           <button
-            onClick={closeCheckout}
+            onClick={handleClose}
             className={styles.closeButton}
             aria-label="Fechar"
           >
