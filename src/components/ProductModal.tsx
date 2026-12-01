@@ -13,7 +13,8 @@ import {
   ZoomIn,
   RotateCcw,
   Camera,
-  Tag
+  Tag,
+  Share2
 } from 'lucide-react';
 import { calculateUnitPrice, getSortedQuantityDiscounts, getNextDiscountTier } from '@/lib/pricing';
 import { CATEGORIES } from '@/data/categories';
@@ -36,7 +37,9 @@ export function ProductModal() {
   const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
   const [customFieldValues, setCustomFieldValues] = useState<Record<string, string>>({});
   const [missingFields, setMissingFields] = useState<Record<string, boolean>>({});
+  const [linkCopied, setLinkCopied] = useState(false);
   const fieldRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const wasModalOpenRef = useRef(false);
 
   const [scale, setScale] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -69,6 +72,64 @@ export function ProductModal() {
     setScale(1);
     setPosition({ x: 0, y: 0 });
   }, [selectedImage]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (isCustomizingModalOpen && product) {
+      wasModalOpenRef.current = true;
+      const url = new URL(window.location.href);
+      url.searchParams.set('produto', product.id);
+      if (selectedVariation?.name) {
+        url.searchParams.set('modelo', selectedVariation.name);
+      } else {
+        url.searchParams.delete('modelo');
+      }
+      window.history.replaceState(null, '', url.toString());
+    } else if (wasModalOpenRef.current) {
+      wasModalOpenRef.current = false;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('produto');
+      url.searchParams.delete('modelo');
+      window.history.replaceState(null, '', url.toString());
+    }
+  }, [isCustomizingModalOpen, product, selectedVariation]);
+
+  const handleShareProduct = async () => {
+    if (!product || typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}/?produto=${encodeURIComponent(product.id)}${
+      selectedVariation?.name ? `&modelo=${encodeURIComponent(selectedVariation.name)}` : ''
+    }`;
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${product.name} | Wê Lembrancinhas`,
+          text: `Olha essa lembrancinha linda: ${product.name}`,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = shareUrl;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2500);
+  };
 
   useEffect(() => {
     const container = imageContainerRef.current;
@@ -361,13 +422,25 @@ export function ProductModal() {
           <h3 className={styles.modalTitle}>
             Personalize seu Pedido
           </h3>
-          <button
-            onClick={closeCustomizationModal}
-            className={styles.closeButton}
-            aria-label="Fechar"
-          >
-            <X size={18} />
-          </button>
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              onClick={handleShareProduct}
+              className={`${styles.shareButton} ${linkCopied ? styles.shareButtonCopied : ''}`}
+              title="Copiar link direto deste produto para enviar"
+              aria-label="Compartilhar link do produto"
+            >
+              {linkCopied ? <Check size={14} /> : <Share2 size={14} />}
+              <span>{linkCopied ? 'Link copiado!' : 'Compartilhar'}</span>
+            </button>
+            <button
+              onClick={closeCustomizationModal}
+              className={styles.closeButton}
+              aria-label="Fechar"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         <div className={styles.modalBody}>

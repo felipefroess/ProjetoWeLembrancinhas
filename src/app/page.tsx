@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { Header } from "@/components/Header";
 import { HeroBanner } from "@/components/HeroBanner";
 import { CategoryFilter } from "@/components/CategoryFilter";
@@ -10,6 +10,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { WhatsappButton } from "@/components/WhatsappButton";
 import { Footer } from "@/components/Footer";
+import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
 import {
@@ -23,11 +24,13 @@ import { PackageSearch } from "lucide-react";
 import styles from "./Home.module.css";
 
 export default function HomePage() {
+  const { openCustomizationModal } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [categoriesList, setCategoriesList] = useState<Category[]>(CATEGORIES);
   const [clientDate, setClientDate] = useState<Date | null>(null);
+  const openedFromUrlRef = useRef(false);
 
   useEffect(() => {
     setClientDate(new Date());
@@ -108,6 +111,24 @@ export default function HomePage() {
       window.removeEventListener("focus", handleFocus);
     };
   }, []);
+
+  useEffect(() => {
+    if (openedFromUrlRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const targetProductId = params.get("produto");
+    if (!targetProductId) return;
+
+    const matched = productsList.find((p) => p.id === targetProductId);
+    if (!matched) return;
+
+    openedFromUrlRef.current = true;
+    const targetModel = params.get("modelo");
+    const matchedVariation = targetModel
+      ? matched.variations?.find((v) => v.name === targetModel)
+      : undefined;
+
+    openCustomizationModal(matched, matchedVariation?.id);
+  }, [productsList, openCustomizationModal]);
 
   const categoryNameMap = useMemo(() => {
     const map = new Map<string, string>();

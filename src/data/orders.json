@@ -1,1 +1,83 @@
-[]
+[
+  {
+    "id": "a86c5439-7a4f-42bd-8096-38ea571ff0ec",
+    "customer_name": "asd",
+    "customer_phone": "(12) 31231-2312",
+    "event_date": "2026-11-09",
+    "delivery_method": "retirada-pouso-alegre",
+    "delivery_address": "",
+    "general_notes": "",
+    "total_units": 1,
+    "total_amount": 59.9,
+    "subtotal_amount": 59.9,
+    "status": "em_analise",
+    "items": [
+      {
+        "cartItemId": "kit-presente-professores-bloco-de-notas-com-caixa-estojo-e-caneta-8914_Modelo 1__asd__Nome da professora:asd_asd",
+        "product": {
+          "id": "kit-presente-professores-bloco-de-notas-com-caixa-estojo-e-caneta-8914",
+          "name": "Bloco de Notas com Caixa Estojo e Caneta",
+          "category": "dia-dos-professores",
+          "description": "Um presente carinhoso para homenagear e agradecer a dedicação dos professores. Caixa rígida tipo estojo com fecho em fita, bloco de notas e caneta decorada.",
+          "price": 59.9,
+          "unit": "unidade",
+          "leadTimeDays": 5,
+          "minQuantity": 1,
+          "image": "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794416303745-recorte-1794416303725.jpg",
+          "images": [
+            "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794416303745-recorte-1794416303725.jpg"
+          ],
+          "variations": [
+            {
+              "id": "var_1794457544897_0",
+              "name": "Modelo 1",
+              "image": "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794274822116-saveclip.app_561757077_18177293875347767_1852012969418825078_n.jpg",
+              "images": [
+                "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794274822116-saveclip.app_561757077_18177293875347767_1852012969418825078_n.jpg"
+              ]
+            },
+            {
+              "id": "var_1794457544897_1",
+              "name": "Modelo 2",
+              "image": "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794274832811-saveclip.app_559554486_18177293884347767_1237520079746612932_n.jpg",
+              "images": [
+                "https://pub-5f80dd6841fe4a50865ac65cdf461956.r2.dev/1794274832811-saveclip.app_559554486_18177293884347767_1237520079746612932_n.jpg"
+              ]
+            }
+          ],
+          "customizationSettings": {
+            "allowChildName": true,
+            "childNameLabel": "Nome na Lembrancinha",
+            "childNamePlaceholder": "Ex: João Miguel",
+            "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+            "allowRibbonColors": false,
+            "ribbonColors": [],
+            "allowNotes": true,
+            "customFields": [
+              {
+                "id": "field_1794457497600",
+                "label": "Nome da professora",
+                "type": "text",
+                "required": true,
+                "placeholder": "Ex: Professora Karina"
+              }
+            ]
+          },
+          "popular": false
+        },
+        "quantity": 1,
+        "customization": {
+          "variation": "Modelo 1",
+          "childName": "asd",
+          "notes": "asd",
+          "customFieldValues": {
+            "Nome da professora": "asd"
+          }
+        },
+        "unitPrice": 59.9,
+        "subtotal": 59.9
+      }
+    ],
+    "created_at": "2026-12-01T01:37:54.341Z"
+  }
+]

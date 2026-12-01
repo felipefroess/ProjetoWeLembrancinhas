@@ -1777,7 +1777,34 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
                               className={styles.modalItemImage}
                             />
                             <div className={styles.modalItemInfo}>
-                              <h5 className={styles.modalItemTitle}>{it.product?.name}</h5>
+                              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+                                <h5 className={styles.modalItemTitle}>{it.product?.name}</h5>
+                                {it.product?.id && (
+                                  <a
+                                    href={`/?produto=${encodeURIComponent(it.product.id)}${cust.variation ? `&modelo=${encodeURIComponent(cust.variation)}` : ''}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="Abrir publicação deste produto na loja"
+                                    style={{
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.35rem',
+                                      padding: '0.3rem 0.65rem',
+                                      borderRadius: '0.5rem',
+                                      backgroundColor: '#FAF5EF',
+                                      border: '1px solid #DFD3C8',
+                                      color: '#6D4C3D',
+                                      fontSize: '0.75rem',
+                                      fontWeight: 700,
+                                      textDecoration: 'none',
+                                      whiteSpace: 'nowrap',
+                                    }}
+                                  >
+                                    <ExternalLink size={13} />
+                                    <span>Ver Publicação</span>
+                                  </a>
+                                )}
+                              </div>
                               <div className={styles.modalItemPriceRow}>
                                 <span>Quantidade: <strong>{it.quantity || 1} un.</strong></span>
                                 <span>•</span>
