@@ -177,7 +177,7 @@
 
 .customScrollbarLine {
   width: 100%;
-  height: 2px;
+  height: 3px;
   border-radius: 9999px;
   background-color: rgba(140, 122, 107, 0.2);
   transition: background-color 0.15s ease;
@@ -191,7 +191,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  height: 5px;
+  height: 7px;
   border-radius: 9999px;
   background-color: rgba(109, 76, 61, 0.45);
   cursor: grab;
@@ -203,13 +203,13 @@
 
 .customScrollbarThumb:hover {
   background-color: rgba(109, 76, 61, 0.72);
-  height: 6px;
+  height: 8px;
 }
 
 .customScrollbarThumbDragging,
 .customScrollbarThumbDragging:hover {
   background-color: #6d4c3d;
-  height: 6px;
+  height: 8px;
   cursor: grabbing;
 }
 
