@@ -890,6 +890,12 @@
   color: #C89B6D;
 }
 
+.helperText {
+  font-size: 0.72rem;
+  color: #8C7A6B;
+  line-height: 1.3;
+}
+
 .input,
 .select,
 .textarea {

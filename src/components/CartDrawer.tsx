@@ -165,10 +165,21 @@ export function CartDrawer() {
                 )}
 
                 <div className={styles.quantityRow}>
-                  <span className={styles.quantityLabel}>Quantidade:</span>
+                  <div>
+                    <span className={styles.quantityLabel}>Quantidade:</span>
+                    {(item.product.minQuantity || 1) > 1 && (
+                      <span className={styles.minQuantityHint}>
+                        Mínimo: {item.product.minQuantity} un.
+                      </span>
+                    )}
+                  </div>
                   <div className={styles.quantityControls}>
                     <button
-                      onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                      onClick={() => {
+                        const min = item.product.minQuantity || 1;
+                        updateQuantity(item.cartItemId, Math.max(min, item.quantity - 1));
+                      }}
+                      disabled={item.quantity <= (item.product.minQuantity || 1)}
                       className={styles.qtyButton}
                       aria-label="Diminuir quantidade"
                     >
