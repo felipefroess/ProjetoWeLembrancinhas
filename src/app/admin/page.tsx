@@ -749,8 +749,8 @@ export default function AdminDashboardPage() {
 
     try {
       const parsedPrice = parseFloat(price.replace(',', '.')) || 0;
-      const parsedLeadTime = parseInt(leadTimeDays, 10) || 5;
-      const parsedMinQty = parseInt(minQuantity, 10) || 1;
+      const parsedLeadTime = Math.max(1, parseInt(leadTimeDays, 10) || 5);
+      const parsedMinQty = Math.max(1, parseInt(minQuantity, 10) || 1);
 
       const finalCategory = isCreatingNewCategory
         ? newCategoryName
@@ -1531,6 +1531,23 @@ export default function AdminDashboardPage() {
                           </span>
                         </div>
                       )}
+                      {p.minQuantity > 1 && (
+                        <div style={{ marginTop: '0.2rem' }}>
+                          <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            backgroundColor: '#FAF2E8',
+                            color: '#6D4C3D',
+                            fontSize: '0.68rem',
+                            fontWeight: 700,
+                            padding: '1px 6px',
+                            borderRadius: '4px',
+                            border: '1px solid #E5D4C0',
+                          }}>
+                            Mín: {p.minQuantity} un.
+                          </span>
+                        </div>
+                      )}
                     </td>
                     <td>{p.leadTimeDays} dias úteis</td>
                     <td style={{ textAlign: 'center' }}>
@@ -1605,6 +1622,21 @@ export default function AdminDashboardPage() {
                       {p.quantityDiscounts && p.quantityDiscounts.length > 0 && (
                         <span className={styles.mobileAtacadoBadge} title={p.quantityDiscounts.map(d => `${d.minQuantity}+ un: R$ ${d.price}`).join(' | ')}>
                           <Tag size={10} /> Atacado ({p.quantityDiscounts.length})
+                        </span>
+                      )}
+                      {p.minQuantity > 1 && (
+                        <span style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          backgroundColor: '#FAF2E8',
+                          color: '#6D4C3D',
+                          fontSize: '0.68rem',
+                          fontWeight: 700,
+                          padding: '1px 6px',
+                          borderRadius: '4px',
+                          border: '1px solid #E5D4C0',
+                        }}>
+                          Mín: {p.minQuantity} un.
                         </span>
                       )}
                     </div>
@@ -2148,7 +2180,7 @@ export default function AdminDashboardPage() {
                   )}
                 </div>
 
-                <div className={styles.grid3}>
+                <div className={styles.grid2}>
                   <div className={styles.formField}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
                       <label className={styles.label} style={{ margin: 0 }}>
@@ -2222,6 +2254,26 @@ export default function AdminDashboardPage() {
                       onChange={(e) => setUnit(e.target.value)}
                       className={styles.input}
                     />
+                  </div>
+                </div>
+
+                <div className={styles.grid2}>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>
+                      Quantidade Mínima (unidades) <span className={styles.reqStar}>*</span>
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min={1}
+                      placeholder="Ex: 10"
+                      value={minQuantity}
+                      onChange={(e) => setMinQuantity(e.target.value)}
+                      className={styles.input}
+                    />
+                    <span className={styles.helperText}>
+                      Mínimo de unidades por pedido (use 1 para venda avulsa).
+                    </span>
                   </div>
 
                   <div className={styles.formField}>

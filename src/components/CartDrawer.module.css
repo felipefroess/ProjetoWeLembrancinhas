@@ -238,6 +238,15 @@
   font-size: 11px;
   color: #8C7A6B;
   font-weight: 500;
+  display: block;
+}
+
+.minQuantityHint {
+  display: block;
+  font-size: 10px;
+  color: #6D4C3D;
+  font-weight: 600;
+  margin-top: 1px;
 }
 
 .quantityControls {
@@ -261,8 +270,13 @@
   transition: background-color 0.2s ease;
 }
 
-.qtyButton:hover {
+.qtyButton:hover:not(:disabled) {
   background-color: #FAF7F2;
+}
+
+.qtyButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .qtyInput {

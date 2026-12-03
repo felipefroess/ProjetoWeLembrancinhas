@@ -952,8 +952,8 @@ export function ProductModal() {
                   <div className={styles.qtyControl}>
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.max(product.minQuantity, (q || 0) - 1))}
-                      disabled={quantity <= product.minQuantity}
+                      onClick={() => setQuantity((q) => Math.max(product.minQuantity || 1, (q || 0) - 1))}
+                      disabled={quantity <= (product.minQuantity || 1)}
                       className={styles.qtyBtn}
                       aria-label="Diminuir quantidade"
                     >

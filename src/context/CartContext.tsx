@@ -119,6 +119,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const openCheckout = () => {
+    setItems((prev) =>
+      prev.map((item) => {
+        const minQty = Math.max(1, item.product.minQuantity || 1);
+        if (item.quantity < minQty) {
+          const unitPrice = getEffectiveUnitPrice(item.product, minQty, item.customization);
+          return {
+            ...item,
+            quantity: minQty,
+            unitPrice,
+            subtotal: unitPrice * minQty,
+          };
+        }
+        return item;
+      })
+    );
     setIsOpen(false);
     setIsCheckoutOpen(true);
   };
@@ -165,16 +180,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         return updated;
       }
 
-      const unitPrice = getEffectiveUnitPrice(product, quantity, customization);
+      const minQty = Math.max(1, product.minQuantity || 1);
+      const safeQty = Math.max(minQty, quantity || 1);
+      const unitPrice = getEffectiveUnitPrice(product, safeQty, customization);
       return [
         ...prev,
         {
           cartItemId: customKey,
           product,
-          quantity,
+          quantity: safeQty,
           customization,
           unitPrice,
-          subtotal: unitPrice * quantity,
+          subtotal: unitPrice * safeQty,
         },
       ];
     });
