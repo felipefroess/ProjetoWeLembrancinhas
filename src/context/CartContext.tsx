@@ -20,7 +20,7 @@ interface CartContextType {
   finalTotal: number;
   hasWholesaleInCart: boolean;
   eligibleSubtotal: number;
-  applyCoupon: (code: string) => Promise<{ success: boolean; message: string }>;
+  applyCoupon: (code: string, phone?: string) => Promise<{ success: boolean; message: string }>;
   removeCoupon: () => void;
   openCart: () => void;
   closeCart: () => void;
@@ -243,11 +243,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const finalTotal = Math.max(0, subtotalAmount - discountAmount);
 
-  const applyCoupon = async (code: string): Promise<{ success: boolean; message: string }> => {
+  const applyCoupon = async (code: string, phone?: string): Promise<{ success: boolean; message: string }> => {
     const cleanCode = code.trim().toUpperCase();
     if (!cleanCode) {
       return { success: false, message: 'Digite o código do cupom.' };
     }
+    const phoneDigits = phone ? phone.replace(/\D/g, '') : '';
 
     const onlyWholesale = items.length > 0 && items.every(isWholesaleCartItem);
     const nonWholesaleSubtotal = items
@@ -279,6 +280,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         body: JSON.stringify({
           code: cleanCode,
           subtotal: subtotalAmount,
+          phone: phoneDigits.length >= 10 ? phoneDigits : undefined,
           eligibleSubtotal: nonWholesaleSubtotal,
           hasOnlyWholesale: onlyWholesale,
         }),

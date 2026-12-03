@@ -205,15 +205,13 @@ export function CheckoutModal() {
     setCouponFeedback(null);
 
     try {
-      const result = await applyCoupon(clean);
+      const result = await applyCoupon(clean, customerPhone);
       if (!result.success) {
         setCouponFeedback({ message: result.message, isError: true });
       } else {
         setCouponFeedback({ message: result.message || 'Cupom aplicado!', isError: false });
+        setCouponWarning(null);
         setCouponInput('');
-        if (customerPhone) {
-          checkCouponForPhone(customerPhone);
-        }
       }
     } catch {
       setCouponFeedback({ message: 'Erro ao validar cupom. Tente novamente.', isError: true });
