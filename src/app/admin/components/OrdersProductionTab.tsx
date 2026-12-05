@@ -221,8 +221,8 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
 
   // Notifica o componente pai sobre a contagem de pedidos de forma segura após o render
   useEffect(() => {
-    onOrderCountChange?.(orders.length);
-  }, [orders.length, onOrderCountChange]);
+    onOrderCountChange?.(orders.filter((o) => o.status !== 'entregue').length);
+  }, [orders, onOrderCountChange]);
 
   const loadOrders = async (silent = false) => {
     if (!silent) setRefreshing(true);
@@ -337,7 +337,11 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
       prev.map((o) => (String(o.id) === String(orderId) ? { ...o, status: newStatus } : o))
     );
     if (selectedOrder && String(selectedOrder.id) === String(orderId)) {
-      setSelectedOrder((prev) => (prev ? { ...prev, status: newStatus } : null));
+      if (newStatus === 'entregue') {
+        setSelectedOrder(null);
+      } else {
+        setSelectedOrder((prev) => (prev ? { ...prev, status: newStatus } : null));
+      }
     }
 
     try {
@@ -350,10 +354,10 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
       if (!data.success) {
         alert(data.error || 'Erro ao atualizar etapa do pedido.');
         loadOrders(true);
-      } else if (newStatus === 'entregue' && data.customerSynced) {
+      } else if (newStatus === 'entregue') {
         const shortId = orderId.slice(-6).toUpperCase();
         setSyncedCustomerToast({
-          text: `Pedido #${shortId} finalizado com sucesso! Ficha de ${data.customerName || 'cliente'} atualizada e salva no histórico.`,
+          text: `Pedido #${shortId} movido para a Ficha de Clientes${data.customerName ? ` (${data.customerName})` : ''}!`,
           customerName: data.customerName || '',
           orderShortId: shortId,
         });
@@ -671,10 +675,12 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
             className={`${styles.filterPillBtn} ${statusFilter === 'todos' ? styles.filterPillBtnActive : ''}`}
           >
             <span>Todos</span>
-            <span style={{ opacity: 0.85, fontSize: '0.75rem' }}>({orders.length})</span>
+            <span style={{ opacity: 0.85, fontSize: '0.75rem' }}>
+              ({orders.filter((o) => o.status !== 'entregue').length})
+            </span>
           </button>
 
-          {STAGES.map((stg) => {
+          {STAGES.filter((stg) => stg.id !== 'entregue').map((stg) => {
             const count = orders.filter((o) => o.status === stg.id).length;
             const isActive = statusFilter === stg.id;
             return (
@@ -696,7 +702,10 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
       {viewMode === 'kanban' && (
         <div className={styles.kanbanBoard}>
           {STAGES.map((col) => {
-            const colOrders = filteredOrders.filter((o) => o.status === col.id);
+            const colOrders =
+              col.id === 'entregue'
+                ? []
+                : filteredOrders.filter((o) => o.status === col.id);
 
             return (
               <div key={col.id} className={`${styles.kanbanColumn} ${col.colClass}`}>
@@ -706,13 +715,45 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
                       {col.icon}
                       <span>{col.label}</span>
                     </div>
-                    <span className={styles.columnBadge}>{colOrders.length}</span>
+                    {col.id !== 'entregue' && (
+                      <span className={styles.columnBadge}>{colOrders.length}</span>
+                    )}
                   </div>
-                  <p className={styles.columnSubtitle}>{col.subtitle}</p>
+                  <p className={styles.columnSubtitle}>
+                    {col.id === 'entregue'
+                      ? 'Movidos direto para a Ficha de Clientes'
+                      : col.subtitle}
+                  </p>
                 </div>
 
                 <div className={styles.columnCardsList}>
-                  {colOrders.length === 0 ? (
+                  {col.id === 'entregue' ? (
+                    <div
+                      className={styles.emptyColumnNotice}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: '0.65rem',
+                        padding: '1.5rem 1rem',
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CheckCheck size={24} color="#15803D" />
+                      <span style={{ color: '#374151', fontWeight: 600, fontSize: '0.82rem', lineHeight: 1.4 }}>
+                        Pedidos marcados como <strong>Entregue</strong> são movidos automaticamente para a <strong>Ficha de Clientes</strong>.
+                      </span>
+                      {onNavigateToCustomers && (
+                        <button
+                          type="button"
+                          onClick={onNavigateToCustomers}
+                          className={styles.customerSyncToastAction}
+                        >
+                          Ver Ficha de Clientes →
+                        </button>
+                      )}
+                    </div>
+                  ) : colOrders.length === 0 ? (
                     <div className={styles.emptyColumnNotice}>Nenhum pedido nesta etapa</div>
                   ) : (
                     colOrders.map((order) => {
@@ -916,14 +957,16 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
               </tr>
             </thead>
             <tbody>
-              {filteredOrders.length === 0 ? (
+              {filteredOrders.filter((o) => o.status !== 'entregue').length === 0 ? (
                 <tr>
                   <td colSpan={8} style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8C7A6B' }}>
                     Nenhum pedido encontrado com os filtros selecionados.
                   </td>
                 </tr>
               ) : (
-                filteredOrders.map((order) => {
+                filteredOrders
+                  .filter((o) => o.status !== 'entregue')
+                  .map((order) => {
                   const orderShortId = order.id.slice(-6).toUpperCase();
                   const firstItem = order.items && order.items[0];
 
