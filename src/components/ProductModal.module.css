@@ -653,6 +653,12 @@
   resize: vertical;
 }
 
+@media (max-width: 639px) {
+  .formTextarea {
+    min-height: 4.75rem;
+  }
+}
+
 .formTextarea:focus {
   background-color: #ffffff;
   box-shadow: 0 0 0 2px rgba(200, 155, 109, 0.3);

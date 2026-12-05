@@ -779,7 +779,7 @@ export function ProductModal() {
                         placeholder={
                           product.customizationSettings?.notesPlaceholder && product.customizationSettings.notesPlaceholder.trim()
                             ? product.customizationSettings.notesPlaceholder.trim()
-                            : "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+                            : "Conte sua ideia! Tema, cores, frase ou detalhes..."
                         }
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}

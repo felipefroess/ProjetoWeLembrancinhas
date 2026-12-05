@@ -30,7 +30,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -86,7 +86,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: João Miguel",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -147,7 +147,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Professor Leandro",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": true,
       "ribbonColors": [
         "Laço Rosa com Tag",
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Luís",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": true,
       "ribbonColors": [
         "Laço Verde com Pompom Branco",
@@ -254,7 +254,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -309,7 +309,7 @@ export const PRODUCTS: Product[] = [
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "variationsNote": "OBS: As fotos para a personalização das bolinhas devem ser enviadas pelo nosso WhatsApp após o fechamento do pedido!",
       "allowRibbonColors": true,
       "ribbonColors": [
@@ -340,7 +340,7 @@ export const PRODUCTS: Product[] = [
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -389,7 +389,7 @@ export const PRODUCTS: Product[] = [
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false
   },
@@ -416,7 +416,7 @@ export const PRODUCTS: Product[] = [
         "Laço Dourado"
       ],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "availableRibbonColors": [
@@ -444,7 +444,7 @@ export const PRODUCTS: Product[] = [
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "variations": [
@@ -506,7 +506,7 @@ export const PRODUCTS: Product[] = [
           ]
         }
       ],
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "availableRibbonColors": [
@@ -548,7 +548,7 @@ export const PRODUCTS: Product[] = [
           ]
         }
       ],
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false
   },
@@ -602,7 +602,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "variationsNote": "OBS: As fotos para a personalização das lembrancinhas devem ser enviadas pelo nosso WhatsApp após o fechamento do pedido!",
       "allowRibbonColors": true,
       "ribbonColors": [
@@ -643,7 +643,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -713,7 +713,7 @@ export const PRODUCTS: Product[] = [
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -739,7 +739,7 @@ export const PRODUCTS: Product[] = [
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": true
   },
@@ -759,7 +759,7 @@ export const PRODUCTS: Product[] = [
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,

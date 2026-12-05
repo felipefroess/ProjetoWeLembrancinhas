@@ -3332,7 +3332,7 @@ export default function AdminDashboardPage() {
                       </label>
                       <input
                         type="text"
-                        placeholder="Ex: Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+                        placeholder="Ex: Conte sua ideia! Tema, cores, frase ou detalhes..."
                         value={notesPlaceholder}
                         onChange={(e) => setNotesPlaceholder(e.target.value)}
                         className={styles.input}

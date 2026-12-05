@@ -17,7 +17,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -74,7 +74,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: João Miguel",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -135,7 +135,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Professor Leandro",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": true,
       "ribbonColors": [
         "Laço Rosa com Tag",
@@ -170,7 +170,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Luís",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": true,
       "ribbonColors": [
         "Laço Verde com Pompom Branco",
@@ -237,7 +237,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
@@ -292,7 +292,7 @@
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "variationsNote": "OBS: As fotos para a personalização das bolinhas devem ser enviadas pelo nosso WhatsApp após o fechamento do pedido!",
       "allowRibbonColors": true,
       "ribbonColors": [
@@ -334,7 +334,7 @@
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -383,7 +383,7 @@
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false
   },
@@ -410,7 +410,7 @@
         "Laço Dourado"
       ],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "availableRibbonColors": [
@@ -438,7 +438,7 @@
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "variations": [
@@ -500,7 +500,7 @@
           ]
         }
       ],
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false,
     "availableRibbonColors": [
@@ -542,7 +542,7 @@
           ]
         }
       ],
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": false
   },
@@ -596,7 +596,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "variationsNote": "OBS: As fotos para a personalização das lembrancinhas devem ser enviadas pelo nosso WhatsApp após o fechamento do pedido!",
       "allowRibbonColors": true,
       "ribbonColors": [
@@ -637,7 +637,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -707,7 +707,7 @@
       "allowChildName": true,
       "childNameLabel": "Nome na Lembrancinha",
       "childNamePlaceholder": "Ex: Davi",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true
@@ -733,7 +733,7 @@
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial..."
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes..."
     },
     "popular": true
   },
@@ -753,7 +753,7 @@
     "customizationSettings": {
       "allowChildName": false,
       "childNameLabel": "Nome na Lembrancinha",
-      "notesPlaceholder": "Conte sua ideia! Pode escolher o tema, cores, frase ou qualquer detalhe especial...",
+      "notesPlaceholder": "Conte sua ideia! Tema, cores, frase ou detalhes...",
       "allowRibbonColors": false,
       "ribbonColors": [],
       "allowNotes": true,
