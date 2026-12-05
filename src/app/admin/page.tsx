@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
 
   const [hasVariations, setHasVariations] = useState(false);
   const [modalTab, setModalTab] = useState<'basico' | 'fotos' | 'modelos' | 'promocoes' | 'personalizacao'>('basico');
-  const [variations, setVariations] = useState<Array<{ name: string; image: string; additionalImages: string[]; description: string; price: string }>>([]);
+  const [variations, setVariations] = useState<Array<{ name: string; image: string; additionalImages: string[]; description: string; price: string; categories: string[] }>>([]);
   const [variationsNote, setVariationsNote] = useState('');
 
   const [originalPrice, setOriginalPrice] = useState('');
@@ -431,6 +431,7 @@ export default function AdminDashboardPage() {
             additionalImages: extraVarImgs,
             description: v.description || '',
             price: v.price !== undefined && v.price > 0 ? String(v.price) : '',
+            categories: Array.isArray(v.categories) ? [...v.categories] : [],
           };
         })
       );
@@ -700,7 +701,7 @@ export default function AdminDashboardPage() {
   const handleAddVariation = () => {
     setVariations((prev) => [
       ...prev,
-      { name: `Modelo ${prev.length + 1}`, image: '', additionalImages: [], description: '', price: '' },
+      { name: `Modelo ${prev.length + 1}`, image: '', additionalImages: [], description: '', price: '', categories: [] },
     ]);
   };
 
@@ -790,6 +791,7 @@ export default function AdminDashboardPage() {
               images: vImages.length > 0 ? vImages : [primaryImg],
               description: v.description?.trim() || undefined,
               price: parsedVarPrice,
+              categories: v.categories && v.categories.length > 0 ? v.categories : undefined,
             };
           })
         : [];
@@ -2844,6 +2846,56 @@ export default function AdminDashboardPage() {
                           <span style={{ fontSize: '0.6875rem', color: '#8C7A6B', marginTop: '0.25rem', display: 'block' }}>
                             💡 Quando o cliente selecionar este modelo na loja, esta descrição substituirá o texto geral automaticamente.
                           </span>
+                        </div>
+
+                        <div className={styles.formField} style={{ marginTop: '0.625rem', backgroundColor: '#FDFBF7', padding: '0.75rem', borderRadius: '0.625rem', border: '1px solid #E8DFD5' }}>
+                          <label className={styles.label} style={{ margin: '0 0 0.35rem 0', fontWeight: 700, color: '#4A3326', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                            <Tag size={13} />
+                            <span>Categorias deste Modelo (Opcional)</span>
+                          </label>
+                          <p style={{ fontSize: '0.6875rem', color: '#8C7A6B', margin: '0 0 0.5rem 0' }}>
+                            Marque em quais categorias este modelo também deve aparecer (ex: Corporativo, Natal). Ao filtrar ou buscar por uma delas, o produto aparecerá com este modelo selecionado.
+                          </p>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                            {activeCategories.map((cat) => {
+                              const isSelected = (v.categories || []).includes(cat.id);
+                              return (
+                                <button
+                                  key={cat.id}
+                                  type="button"
+                                  onClick={() => {
+                                    setVariations((prev) =>
+                                      prev.map((item, i) => {
+                                        if (i !== idx) return item;
+                                        const currentCats = item.categories || [];
+                                        const nextCats = isSelected
+                                          ? currentCats.filter((c) => c !== cat.id)
+                                          : [...currentCats, cat.id];
+                                        return { ...item, categories: nextCats };
+                                      })
+                                    );
+                                  }}
+                                  style={{
+                                    padding: '0.3rem 0.65rem',
+                                    borderRadius: '9999px',
+                                    fontSize: '0.75rem',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    border: isSelected ? '1px solid #6D4C3D' : '1px solid #DFD3C8',
+                                    backgroundColor: isSelected ? '#6D4C3D' : '#FFFFFF',
+                                    color: isSelected ? '#FFFFFF' : '#4A3326',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.3rem',
+                                    transition: 'all 0.15s ease',
+                                  }}
+                                >
+                                  {isSelected && <Check size={12} />}
+                                  <span>{cat.name}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
 
                         <div style={{ marginTop: '0.5rem' }}>

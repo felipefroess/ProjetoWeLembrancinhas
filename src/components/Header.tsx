@@ -15,7 +15,11 @@ import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { STORE_CONFIG, PRODUCTS } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
 import { Product, Category, CategoryId } from '@/types';
-import { matchesProductSearch, normalizeSearchText } from '@/lib/search';
+import {
+  matchesProductSearch,
+  normalizeSearchText,
+  resolveVariationForContext,
+} from '@/lib/search';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -76,7 +80,7 @@ export function Header({
 
     const matches = products.filter((p) => {
       const categoryName = categoryNameMap.get(p.category) || '';
-      return matchesProductSearch(p, q, categoryName);
+      return matchesProductSearch(p, q, categoryName, categoryNameMap);
     });
 
     return {
@@ -231,19 +235,29 @@ export function Header({
                 </div>
 
                 {matchedProducts.map((p) => {
-                  const categoryName = categoryNameMap.get(p.category) || p.category;
+                  const { variation: matchedVar, displayCategoryId } =
+                    resolveVariationForContext(p, 'todos', searchQuery, categoryNameMap);
+                  const categoryName =
+                    categoryNameMap.get(displayCategoryId) || displayCategoryId;
+                  const thumbImage =
+                    (matchedVar?.images && matchedVar.images.length > 0
+                      ? matchedVar.images[0]
+                      : matchedVar?.image) || p.image;
                   const priceFormatted = formatProductPrice(p);
 
                   return (
                     <div
                       key={p.id}
                       className={styles.dropdownItem}
-                      onClick={() => handleProductClick(p)}
+                      onClick={() => {
+                        setIsDropdownOpen(false);
+                        openCustomizationModal(p, matchedVar?.id);
+                      }}
                       role="button"
                       tabIndex={0}
                     >
                       <img
-                        src={p.image}
+                        src={thumbImage}
                         alt={p.name}
                         className={styles.dropdownThumb}
                         loading="lazy"

@@ -18,7 +18,11 @@ import {
   getSeasonalTopProductId,
 } from "@/lib/seasonalEvents";
 import { Category, CategoryId, Product } from "@/types";
-import { matchesProductSearch } from "@/lib/search";
+import {
+  matchesProductSearch,
+  productMatchesCategory,
+  resolveVariationForContext,
+} from "@/lib/search";
 import { PackageSearch } from "lucide-react";
 import styles from "@/app/Home.module.css";
 
@@ -162,11 +166,15 @@ export function StorefrontHome({
 
   const filteredProducts = useMemo(() => {
     const list = productsList.filter((product) => {
-      const matchesCategory =
-        selectedCategory === "todos" || product.category === selectedCategory;
+      const matchesCategory = productMatchesCategory(product, selectedCategory);
 
       const categoryName = categoryNameMap.get(product.category) || "";
-      const matchesSearch = matchesProductSearch(product, searchQuery, categoryName);
+      const matchesSearch = matchesProductSearch(
+        product,
+        searchQuery,
+        categoryName,
+        categoryNameMap
+      );
 
       return matchesCategory && matchesSearch;
     });
@@ -249,14 +257,28 @@ export function StorefrontHome({
 
         {filteredProducts.length > 0 ? (
           <div className={gridClass}>
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                categoryName={categoriesList.find((c) => c.id === product.category)?.name}
-                isMostRequested={product.id === mostRequestedProductId || Boolean(product.isBestSeller)}
-              />
-            ))}
+            {filteredProducts.map((product) => {
+              const { variation: matchedVar, displayCategoryId } =
+                resolveVariationForContext(
+                  product,
+                  selectedCategory,
+                  searchQuery,
+                  categoryNameMap
+                );
+              const resolvedCatName =
+                categoryNameMap.get(displayCategoryId) ||
+                categoriesList.find((c) => c.id === displayCategoryId)?.name;
+
+              return (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  categoryName={resolvedCatName}
+                  preferredVariationId={matchedVar?.id}
+                  isMostRequested={product.id === mostRequestedProductId || Boolean(product.isBestSeller)}
+                />
+              );
+            })}
           </div>
         ) : (
           <div className={styles.emptyStateCard}>

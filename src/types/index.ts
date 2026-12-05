@@ -19,6 +19,7 @@ export interface ProductVariation {
   images?: string[];
   description?: string;
   price?: number;
+  categories?: CategoryId[];
 }
 
 export interface CustomFieldDefinition {

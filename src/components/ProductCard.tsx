@@ -11,12 +11,25 @@ interface ProductCardProps {
   product: Product;
   isMostRequested?: boolean;
   categoryName?: string;
+  preferredVariationId?: string;
 }
 
-export function ProductCard({ product, isMostRequested, categoryName }: ProductCardProps) {
+export function ProductCard({
+  product,
+  isMostRequested,
+  categoryName,
+  preferredVariationId,
+}: ProductCardProps) {
   const { openCustomizationModal } = useCart();
-  const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
-  const [currentImage, setCurrentImage] = useState<string>(product.image);
+  const initialVariation = preferredVariationId
+    ? product.variations?.find((v) => v.id === preferredVariationId) || null
+    : null;
+  const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(initialVariation);
+  const [currentImage, setCurrentImage] = useState<string>(
+    (initialVariation?.images && initialVariation.images.length > 0
+      ? initialVariation.images[0]
+      : initialVariation?.image) || product.image
+  );
 
   const resolvedCategoryName =
     categoryName ||
@@ -28,9 +41,16 @@ export function ProductCard({ product, isMostRequested, categoryName }: ProductC
       : '');
 
   useEffect(() => {
-    setCurrentImage(product.image);
-    setSelectedVariation(null);
-  }, [product.image]);
+    const preferred = preferredVariationId
+      ? product.variations?.find((v) => v.id === preferredVariationId) || null
+      : null;
+    setSelectedVariation(preferred);
+    const targetImg =
+      (preferred?.images && preferred.images.length > 0
+        ? preferred.images[0]
+        : preferred?.image) || product.image;
+    setCurrentImage(targetImg);
+  }, [product.image, product.variations, preferredVariationId]);
 
   const rawProductPrice = typeof product.price === 'number' ? product.price : parseFloat(String(product.price || 0)) || 0;
 
