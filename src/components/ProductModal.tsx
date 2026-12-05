@@ -772,7 +772,7 @@ export function ProductModal() {
                   {(product.customizationSettings?.allowNotes !== false) && (
                     <div>
                       <label className={styles.formLabel}>
-                        Observações Especiais (opcional)
+                        Observações (opcional)
                       </label>
                       <textarea
                         rows={2}

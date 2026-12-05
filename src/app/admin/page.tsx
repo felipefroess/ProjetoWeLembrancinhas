@@ -3323,7 +3323,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) => setAllowNotes(e.target.checked)}
                       className={styles.checkboxInput}
                     />
-                    <span>Permitir campo de Observações Especiais</span>
+                    <span>Permitir campo de Observações</span>
                   </label>
                   {allowNotes && (
                     <div style={{ paddingLeft: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
