@@ -312,7 +312,7 @@ export function Header({
   };
 
   return (
-    <header className={styles.headerSticky}>
+    <>
       {topBanner?.enabled && topBanner?.text ? (
         <div
           className={styles.topBanner}
@@ -331,53 +331,55 @@ export function Header({
         </div>
       ) : null}
 
-      <div className={styles.headerContainer}>
-        <div className={styles.headerRow}>
-          <div className={styles.logoWrapper}>
-            <a
-              href="#"
-              className={styles.brandLink}
-              aria-label="Wê Lembrancinhas - Ir para o topo"
-            >
-              <span className={styles.logoText}>Wê</span>
-              <span className={styles.brandTitle}>Lembrancinhas</span>
-            </a>
+      <header className={styles.headerSticky}>
+        <div className={styles.headerContainer}>
+          <div className={styles.headerRow}>
+            <div className={styles.logoWrapper}>
+              <a
+                href="#"
+                className={styles.brandLink}
+                aria-label="Wê Lembrancinhas - Ir para o topo"
+              >
+                <span className={styles.logoText}>Wê</span>
+                <span className={styles.brandTitle}>Lembrancinhas</span>
+              </a>
+            </div>
+
+            <div className={styles.searchWrapperDesktop}>
+              {renderSearchBox(false)}
+            </div>
+
+            <div className={styles.actionsWrapper}>
+              <a
+                href={currentInstagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.instagramLink}
+                title="Ver nosso Instagram oficial"
+              >
+                <InstagramIcon size={15} className={styles.instagramIcon} />
+                <span>@{currentInstagram}</span>
+              </a>
+
+              <button
+                onClick={openCart}
+                className={styles.cartButton}
+                aria-label="Abrir carrinho de compras"
+              >
+                <ShoppingBag size={18} />
+                <span className={styles.cartText}>Meu Pedido</span>
+                {totalItems > 0 && (
+                  <span className={styles.cartBadge}>{totalItems}</span>
+                )}
+              </button>
+            </div>
           </div>
 
-          <div className={styles.searchWrapperDesktop}>
-            {renderSearchBox(false)}
-          </div>
-
-          <div className={styles.actionsWrapper}>
-            <a
-              href={currentInstagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.instagramLink}
-              title="Ver nosso Instagram oficial"
-            >
-              <InstagramIcon size={15} className={styles.instagramIcon} />
-              <span>@{currentInstagram}</span>
-            </a>
-
-            <button
-              onClick={openCart}
-              className={styles.cartButton}
-              aria-label="Abrir carrinho de compras"
-            >
-              <ShoppingBag size={18} />
-              <span className={styles.cartText}>Meu Pedido</span>
-              {totalItems > 0 && (
-                <span className={styles.cartBadge}>{totalItems}</span>
-              )}
-            </button>
+          <div className={styles.searchWrapperMobile}>
+            {renderSearchBox(true)}
           </div>
         </div>
-
-        <div className={styles.searchWrapperMobile}>
-          {renderSearchBox(true)}
-        </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

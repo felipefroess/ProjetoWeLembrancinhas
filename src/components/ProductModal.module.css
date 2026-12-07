@@ -780,9 +780,13 @@
 }
 
 .qtyBtn {
-  width: 2.25rem;
-  height: 2.25rem;
-  font-size: 1.125rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  line-height: 1;
   font-weight: 700;
   color: #4A3B32;
   background: none;
@@ -801,14 +805,16 @@
 }
 
 .qtyInput {
-  width: 3.5rem;
-  height: 2.25rem;
+  width: 3.75rem;
+  height: 2.75rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: #2D231E;
   background: transparent;
   border: none;
+  border-left: 1px solid #E8DFD5;
+  border-right: 1px solid #E8DFD5;
   outline: none;
   -moz-appearance: textfield;
   appearance: textfield;

@@ -375,60 +375,61 @@
 
 .originalPrice {
   display: block;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   text-decoration: line-through;
-  color: #9ca3af;
-  line-height: 1.15;
+  color: #8A817C;
+  line-height: 1.2;
 }
 
 @media (min-width: 640px) {
   .originalPrice {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
   }
 }
 
 .unitLabel {
-  font-size: 9px;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #9E9084;
+  color: #7C6E64;
   display: block;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 @media (min-width: 640px) {
   .unitLabel {
-    font-size: 10px;
-    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
   }
 }
 
 .priceValue {
   font-family: var(--font-jakarta, var(--font-sans, 'Plus Jakarta Sans', sans-serif));
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: #6D4C3D;
   line-height: 1.25;
 }
 
 @media (min-width: 640px) {
   .priceValue {
-    font-size: 1.125rem;
+    font-size: 1.15rem;
   }
 }
 
 .wholesaleNote {
   display: block;
-  font-size: 0.65rem;
-  color: #059669;
+  font-size: 0.75rem;
+  color: #047857;
   font-weight: 700;
-  margin-top: 2px;
-  line-height: 1.2;
+  margin-top: 3px;
+  line-height: 1.3;
 }
 
 @media (min-width: 640px) {
   .wholesaleNote {
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
   }
 }
 
