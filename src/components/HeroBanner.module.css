@@ -99,6 +99,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-shadow:
+    0 0 5px #FBF6EE,
+    0 0 10px #FBF6EE,
+    0 0 14px #FBF6EE;
 }
 
 @media (min-width: 768px) {
@@ -190,6 +194,10 @@
   font-weight: 400;
   color: #6B5140;
   line-height: 1.4;
+  text-shadow:
+    0 0 4px #FBF6EE,
+    0 0 8px #FBF6EE,
+    0 0 10px #FBF6EE;
 }
 
 @media (min-width: 768px) {
@@ -211,6 +219,10 @@
   color: #6B5140;
   line-height: 1.4;
   text-align: center;
+  text-shadow:
+    0 0 4px #FBF6EE,
+    0 0 8px #FBF6EE,
+    0 0 10px #FBF6EE;
 }
 
 /* ===== Botão CTA "EXPLORAR CATÁLOGO" ===== */
@@ -640,16 +652,8 @@
 }
 
 .stepsHeader {
-  margin: 0 auto 1.25rem;
+  margin-bottom: 1.25rem;
   text-align: center;
-  max-width: fit-content;
-  padding: 0.4rem 1.75rem;
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(251, 246, 238, 0.98) 58%,
-    rgba(251, 246, 238, 0) 100%
-  );
 }
 
 .stepsTag {
@@ -672,6 +676,10 @@
   font-weight: 600;
   color: #3E2E25;
   margin: 0;
+  text-shadow:
+    0 0 4px #FBF6EE,
+    0 0 8px #FBF6EE,
+    0 0 12px #FBF6EE;
 }
 
 @media (min-width: 640px) {
@@ -685,6 +693,10 @@
   grid-template-columns: 1fr;
   gap: 0.875rem;
   text-align: center;
+  background-color: #FBF6EE;
+  border-radius: 1rem;
+  padding: 0.25rem;
+  box-shadow: 0 0 18px 8px #FBF6EE;
 }
 
 @media (min-width: 640px) {
