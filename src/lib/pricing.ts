@@ -1,4 +1,33 @@
-import { Product, QuantityDiscount } from '@/types';
+import { Product, ProductVariation, QuantityDiscount } from '@/types';
+
+export function parsePriceValue(value: unknown): number {
+  if (typeof value === 'number') {
+    return !isNaN(value) && value > 0 ? value : 0;
+  }
+  if (typeof value === 'string') {
+    const parsed = parseFloat(value.replace(',', '.').trim());
+    return !isNaN(parsed) && parsed > 0 ? parsed : 0;
+  }
+  return 0;
+}
+
+export function getVariationBasePrice(
+  product: Product,
+  variation?: Pick<ProductVariation, 'price'> | null
+): number {
+  const productBase = parsePriceValue(product.price);
+  if (!variation) return productBase;
+  const variationPrice = parsePriceValue(variation.price);
+  return variationPrice > 0 ? variationPrice : productBase;
+}
+
+export function getProductMinPrice(product: Product): number {
+  const productBase = parsePriceValue(product.price);
+  const variationPrices = (product.variations || [])
+    .map((v) => getVariationBasePrice(product, v))
+    .filter((p) => p > 0);
+  return variationPrices.length > 0 ? Math.min(...variationPrices) : productBase;
+}
 
 export function getSortedQuantityDiscounts(product: Product): QuantityDiscount[] {
   if (!product.quantityDiscounts || !Array.isArray(product.quantityDiscounts)) {
@@ -14,7 +43,8 @@ export function calculateUnitPrice(
   quantity: number,
   variationPrice?: number
 ): number {
-  const basePrice = typeof variationPrice === 'number' && variationPrice > 0 ? variationPrice : product.price;
+  const parsedVar = parsePriceValue(variationPrice);
+  const basePrice = parsedVar > 0 ? parsedVar : parsePriceValue(product.price);
 
   const discounts = getSortedQuantityDiscounts(product);
   if (discounts.length === 0) {

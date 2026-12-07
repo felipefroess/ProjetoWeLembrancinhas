@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Product, ProductVariation } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { Tag, Heart } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
+import { getVariationBasePrice, parsePriceValue } from '@/lib/pricing';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -21,15 +22,23 @@ export function ProductCard({
   preferredVariationId,
 }: ProductCardProps) {
   const { openCustomizationModal } = useCart();
-  const initialVariation = preferredVariationId
-    ? product.variations?.find((v) => v.id === preferredVariationId) || null
+  const syncKey = `${product.id}_${preferredVariationId || ''}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  const [userSelectedVariationId, setUserSelectedVariationId] = useState<string | null>(null);
+
+  if (syncKey !== prevSyncKey) {
+    setPrevSyncKey(syncKey);
+    setUserSelectedVariationId(null);
+  }
+
+  const activeVariationId = userSelectedVariationId ?? preferredVariationId ?? null;
+  const selectedVariation = activeVariationId
+    ? product.variations?.find((v) => v.id === activeVariationId) || null
     : null;
-  const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(initialVariation);
-  const [currentImage, setCurrentImage] = useState<string>(
-    (initialVariation?.images && initialVariation.images.length > 0
-      ? initialVariation.images[0]
-      : initialVariation?.image) || product.image
-  );
+  const currentImage =
+    (selectedVariation?.images && selectedVariation.images.length > 0
+      ? selectedVariation.images[0]
+      : selectedVariation?.image) || product.image;
 
   const resolvedCategoryName =
     categoryName ||
@@ -40,31 +49,18 @@ export function ProductCard({
           : product.category.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '))
       : '');
 
-  useEffect(() => {
-    const preferred = preferredVariationId
-      ? product.variations?.find((v) => v.id === preferredVariationId) || null
-      : null;
-    setSelectedVariation(preferred);
-    const targetImg =
-      (preferred?.images && preferred.images.length > 0
-        ? preferred.images[0]
-        : preferred?.image) || product.image;
-    setCurrentImage(targetImg);
-  }, [product.image, product.variations, preferredVariationId]);
+  const rawProductPrice = parsePriceValue(product.price);
 
-  const rawProductPrice = typeof product.price === 'number' ? product.price : parseFloat(String(product.price || 0)) || 0;
+  const allVariationPrices = (product.variations || [])
+    .map((v) => getVariationBasePrice(product, v))
+    .filter((p) => p > 0);
 
-  const variationPrices = (product.variations || [])
-    .map((v) => (typeof v.price === 'number' ? v.price : parseFloat(String(v.price || 0))))
-    .filter((p): p is number => typeof p === 'number' && !isNaN(p) && p > 0);
+  const minPrice = allVariationPrices.length > 0 ? Math.min(...allVariationPrices) : rawProductPrice;
+  const maxPrice = allVariationPrices.length > 0 ? Math.max(...allVariationPrices) : rawProductPrice;
+  const hasVaryingPrices = allVariationPrices.length > 1 && minPrice !== maxPrice;
 
-  const minPrice = variationPrices.length > 0 ? Math.min(...variationPrices) : rawProductPrice;
-  const hasVaryingPrices =
-    variationPrices.length > 1 &&
-    Math.min(...variationPrices) !== Math.max(...variationPrices);
-
-  const displayPrice = selectedVariation && typeof selectedVariation.price === 'number' && selectedVariation.price > 0
-    ? selectedVariation.price
+  const displayPrice = selectedVariation
+    ? getVariationBasePrice(product, selectedVariation)
     : minPrice;
 
   const validDiscounts = (product.quantityDiscounts || []).filter(
@@ -87,11 +83,7 @@ export function ProductCard({
 
   const handleSelectVariation = (e: React.MouseEvent, v: ProductVariation) => {
     e.stopPropagation();
-    setSelectedVariation(v);
-    const targetImage = (v.images && v.images.length > 0) ? v.images[0] : v.image;
-    if (targetImage) {
-      setCurrentImage(targetImage);
-    }
+    setUserSelectedVariationId(v.id);
   };
 
   const handleOpenModal = () => {
@@ -170,12 +162,17 @@ export function ProductCard({
               <div className={styles.variationsList}>
                 {product.variations.map((v) => {
                   const isSelected = selectedVariation?.id === v.id;
+                  const variationPrice = getVariationBasePrice(product, v);
                   return (
                     <button
                       key={v.id}
                       type="button"
                       className={`${styles.variationThumb} ${isSelected ? styles.variationThumbActive : ''}`}
-                      title={`Modelo: ${v.name}`}
+                      title={
+                        hasVaryingPrices
+                          ? `Modelo: ${v.name} — ${variationPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`
+                          : `Modelo: ${v.name}`
+                      }
                       onClick={(e) => handleSelectVariation(e, v)}
                       aria-label={`Selecionar modelo ${v.name}`}
                     >
@@ -196,7 +193,7 @@ export function ProductCard({
               </span>
             )}
             <span className={styles.unitLabel}>
-              {selectedVariation && typeof selectedVariation.price === 'number' && selectedVariation.price > 0
+              {selectedVariation
                 ? `Valor por ${product.unit}`
                 : (hasVaryingPrices ? `A partir de / ${product.unit}` : `Valor por ${product.unit}`)}
             </span>

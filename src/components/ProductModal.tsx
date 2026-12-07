@@ -16,7 +16,7 @@ import {
   Tag,
   Share2
 } from 'lucide-react';
-import { calculateUnitPrice, getSortedQuantityDiscounts, getNextDiscountTier } from '@/lib/pricing';
+import { calculateUnitPrice, getSortedQuantityDiscounts, getNextDiscountTier, getVariationBasePrice } from '@/lib/pricing';
 import styles from './ProductModal.module.css';
 
 export function ProductModal() {
@@ -152,9 +152,7 @@ export function ProductModal() {
   }
 
   const hasVariations = Boolean(product.variations && product.variations.length > 1);
-  const baseVariationPrice = (selectedVariation?.price && selectedVariation.price > 0)
-    ? selectedVariation.price
-    : product.price;
+  const baseVariationPrice = getVariationBasePrice(product, selectedVariation);
   const currentQuantity = quantity || product.minQuantity || 1;
   const currentPrice = calculateUnitPrice(product, currentQuantity, baseVariationPrice);
   const subtotal = currentPrice * currentQuantity;

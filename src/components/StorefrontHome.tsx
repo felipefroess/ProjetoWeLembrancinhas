@@ -23,8 +23,18 @@ import {
   productMatchesCategory,
   resolveVariationForContext,
 } from "@/lib/search";
-import { PackageSearch } from "lucide-react";
+import { getProductMinPrice, getVariationBasePrice } from "@/lib/pricing";
+import { PackageSearch, SlidersHorizontal } from "lucide-react";
 import styles from "@/app/Home.module.css";
+
+const PRICE_FILTER_OPTIONS: { label: string; maxPrice: number | null }[] = [
+  { label: "Todos", maxPrice: null },
+  { label: "Até R$ 10", maxPrice: 10 },
+  { label: "Até R$ 15", maxPrice: 15 },
+  { label: "Até R$ 30", maxPrice: 30 },
+  { label: "Até R$ 50", maxPrice: 50 },
+  { label: "Até R$ 80", maxPrice: 80 },
+];
 
 interface StorefrontHomeProps {
   initialProductId?: string;
@@ -37,6 +47,7 @@ export function StorefrontHome({
 }: StorefrontHomeProps) {
   const { openCustomizationModal } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("todos");
+  const [selectedMaxPrice, setSelectedMaxPrice] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [categoriesList, setCategoriesList] = useState<Category[]>(CATEGORIES);
@@ -176,7 +187,27 @@ export function StorefrontHome({
         categoryNameMap
       );
 
-      return matchesCategory && matchesSearch;
+      let matchesPrice = true;
+      if (selectedMaxPrice !== null) {
+        if (selectedCategory !== "todos" && product.category !== selectedCategory) {
+          const matchingVars = (product.variations || []).filter((v) =>
+            v.categories?.includes(selectedCategory)
+          );
+          const relevantPrices = matchingVars
+            .map((v) => getVariationBasePrice(product, v))
+            .filter((p) => p > 0);
+          const minRelevantPrice =
+            relevantPrices.length > 0
+              ? Math.min(...relevantPrices)
+              : getProductMinPrice(product);
+          matchesPrice = minRelevantPrice > 0 && minRelevantPrice <= selectedMaxPrice + 0.001;
+        } else {
+          const minProductPrice = getProductMinPrice(product);
+          matchesPrice = minProductPrice > 0 && minProductPrice <= selectedMaxPrice + 0.001;
+        }
+      }
+
+      return matchesCategory && matchesSearch && matchesPrice;
     });
 
     const bestSellerId = productsList.find((p) => p.isBestSeller)?.id;
@@ -197,7 +228,14 @@ export function StorefrontHome({
 
       return a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" });
     });
-  }, [productsList, selectedCategory, searchQuery, categoryNameMap, categoryOrderMap]);
+  }, [
+    productsList,
+    selectedCategory,
+    selectedMaxPrice,
+    searchQuery,
+    categoryNameMap,
+    categoryOrderMap,
+  ]);
 
   const gridClass =
     filteredProducts.length === 1
@@ -255,6 +293,43 @@ export function StorefrontHome({
           </span>
         </div>
 
+        <div
+          className={styles.priceFilterBar}
+          role="group"
+          aria-label="Filtrar por preço"
+        >
+          <span className={styles.priceFilterLabel}>
+            <SlidersHorizontal size={13} aria-hidden="true" />
+            <span>Filtrar por preço:</span>
+          </span>
+          <div className={styles.priceFilterButtons}>
+            {PRICE_FILTER_OPTIONS.map((option) => {
+              const isSelected = selectedMaxPrice === option.maxPrice;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() =>
+                    setSelectedMaxPrice(
+                      isSelected && option.maxPrice !== null
+                        ? null
+                        : option.maxPrice
+                    )
+                  }
+                  className={
+                    isSelected
+                      ? styles.priceFilterBtnActive
+                      : styles.priceFilterBtn
+                  }
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {filteredProducts.length > 0 ? (
           <div className={gridClass}>
             {filteredProducts.map((product) => {
@@ -289,14 +364,21 @@ export function StorefrontHome({
               Nenhuma lembrancinha encontrada
             </h3>
             <p className={styles.emptyStateText}>
-              Não encontramos nenhum produto com o termo &quot;{searchQuery}
-              &quot;. Tente buscar por outros termos como talento, sonho de
-              valsa ou lata.
+              {searchQuery && selectedMaxPrice !== null
+                ? `Não encontramos nenhum produto para "${searchQuery}" até R$ ${selectedMaxPrice}. Tente outro termo ou outra faixa de preço.`
+                : searchQuery
+                  ? `Não encontramos nenhum produto com o termo "${searchQuery}". Tente buscar por outros termos como talento, sonho de valsa ou lata.`
+                  : selectedMaxPrice !== null
+                    ? `Não encontramos nenhuma lembrancinha até R$ ${selectedMaxPrice}${
+                        selectedCategory !== "todos" ? " nesta categoria" : ""
+                      }. Tente escolher outra faixa de preço ou limpar os filtros.`
+                    : "Não encontramos nenhuma lembrancinha com os filtros selecionados."}
             </p>
             <button
               onClick={() => {
                 setSearchQuery("");
                 setSelectedCategory("todos");
+                setSelectedMaxPrice(null);
               }}
               className={styles.clearFilterBtn}
             >

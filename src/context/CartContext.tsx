@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem, CustomizationOptions, CustomerOrderData, AppliedCoupon } from '@/types';
 import { STORE_CONFIG } from '@/data/products';
 import { trackProductClick } from '@/lib/tracking';
-import { calculateUnitPrice } from '@/lib/pricing';
+import { calculateUnitPrice, parsePriceValue } from '@/lib/pricing';
 import { useStoreSettings } from './StoreSettingsContext';
 
 interface CartContextType {
@@ -148,8 +148,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     let variationPrice: number | undefined;
     if (customization?.variation && product.variations) {
       const v = product.variations.find((item) => item.name === customization.variation);
-      if (v && typeof v.price === 'number' && v.price > 0) {
-        variationPrice = v.price;
+      const parsedVarPrice = v ? parsePriceValue(v.price) : 0;
+      if (parsedVarPrice > 0) {
+        variationPrice = parsedVarPrice;
       }
     }
     return calculateUnitPrice(product, quantity, variationPrice);
