@@ -288,7 +288,10 @@ export function StorefrontHome({
         onSelectCategory={setSelectedCategory}
       />
 
-      <HeroBanner />
+      <HeroBanner
+        products={productsList}
+        onSelectProduct={(product) => openCustomizationModal(product)}
+      />
 
       <div id="catalogo">
         <CategoryFilter

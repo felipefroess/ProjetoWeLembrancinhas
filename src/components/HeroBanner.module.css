@@ -1,270 +1,655 @@
 .heroSection {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(to bottom, #F5EDE4, #FAF7F2, #FAF7F2);
-  padding-top: 2rem;
-  padding-bottom: 2.25rem;
+  background-color: #FBF6EE;
+  background-image:
+    radial-gradient(circle, rgba(186, 152, 122, 0.2) 2px, transparent 2.4px),
+    radial-gradient(circle, rgba(186, 152, 122, 0.2) 2px, transparent 2.4px);
+  background-size: 42px 42px;
+  background-position: 0 0, 21px 21px;
   border-bottom: 1px solid #E8DFD5;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .heroSection {
-    padding-top: 2.75rem;
-    padding-bottom: 4.5rem;
+    background-image:
+      radial-gradient(circle, rgba(186, 152, 122, 0.2) 2.2px, transparent 2.6px),
+      radial-gradient(circle, rgba(186, 152, 122, 0.2) 2.2px, transparent 2.6px);
+    background-size: 52px 52px;
+    background-position: 0 0, 26px 26px;
   }
 }
 
-.decorCircleTop {
-  position: absolute;
-  top: 0;
-  right: 0;
-  margin-right: -4rem;
-  margin-top: -4rem;
-  width: 16rem;
-  height: 16rem;
-  border-radius: 9999px;
-  background-color: rgba(232, 223, 213, 0.4);
-  filter: blur(64px);
-  pointer-events: none;
+/* ===== Banner Mini Poá Sutil "Mais PEDIDOS" ===== */
+.bannerSurface {
+  position: relative;
+  padding: 1.75rem 0 1.85rem;
 }
 
-.decorCircleBottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  margin-left: -4rem;
-  margin-bottom: -4rem;
-  width: 16rem;
-  height: 16rem;
-  border-radius: 9999px;
-  background-color: rgba(212, 175, 55, 0.1);
-  filter: blur(64px);
-  pointer-events: none;
+@media (min-width: 768px) {
+  .bannerSurface {
+    padding: 2.5rem 0 2.5rem;
+  }
 }
 
-.heroContainer {
+.bannerContainer {
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
-  position: relative;
-  z-index: 10;
 }
 
 @media (min-width: 640px) {
-  .heroContainer {
+  .bannerContainer {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .heroContainer {
-    padding-left: 2rem;
-    padding-right: 2rem;
+  .bannerContainer {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
-.heroContent {
-  text-align: center;
-  max-width: 48rem;
-  margin-left: auto;
-  margin-right: auto;
+.bannerLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
 }
 
-.heroTitle {
-  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #2D231E;
-  line-height: 1.25;
-  margin-bottom: 0.75rem;
-  margin-bottom: 3rem;
-}
-
-@media (min-width: 640px) {
-  .heroTitle {
-    font-size: 3rem;
-    line-height: 1.25;
+@media (min-width: 768px) {
+  .bannerLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 1.5rem;
   }
 }
 
-.heroSubtitle {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #5C4D44;
-  line-height: 1.75;
-  margin-bottom: 1.5rem;
-  max-width: 44rem;
-  margin-left: auto;
-  margin-right: auto;
+@media (min-width: 1024px) {
+  .bannerLayout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* ===== Tipografia do Banner ===== */
+.bannerTextCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-@media (min-width: 640px) {
-  .heroSubtitle {
-    font-size: 1.05rem;
+@media (min-width: 768px) {
+  .bannerTextCol {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
-.heroSubtitle span {
-  display: inline-block;
+.bannerHeading {
+  margin: 0;
+  color: #462D1F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.plusSign {
-  position: relative;
-  top: -0.08em;
+@media (min-width: 768px) {
+  .bannerHeading {
+    align-items: flex-start;
+  }
 }
 
-.bulletDot {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: #6D4C3D;
-  margin: 0 0.65rem;
-  vertical-align: middle;
+.headingBottomRow {
   position: relative;
-  top: -0.12em;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.15rem;
+}
+
+.headingLight {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .headingLight {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headingLight {
+    font-size: 3.1rem;
+  }
+}
+
+.heartMain {
+  position: absolute;
+  left: calc(100% + 0.45rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.45rem;
+  height: 1.45rem;
+  color: #634331;
   flex-shrink: 0;
 }
 
-.buttonGroup {
+@media (min-width: 640px) {
+  .heartMain {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heartMain {
+    left: calc(100% + 0.65rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .heartMain {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
+.headingBold {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+}
+
+@media (min-width: 640px) {
+  .headingBold {
+    font-size: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headingBold {
+    font-size: 4.5rem;
+  }
+}
+
+.bannerSubtitleDesktop {
+  display: none;
+  margin: 1.125rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: #6B5140;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .bannerSubtitleDesktop {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bannerSubtitleDesktop {
+    font-size: 1.1875rem;
+  }
+}
+
+.bannerSubtitleMobile {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #6B5140;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ===== Botão CTA "EXPLORAR CATÁLOGO" ===== */
+.desktopCtaWrap {
+  display: none;
+  margin-top: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .desktopCtaWrap {
+    display: block;
+  }
+}
+
+.mobileCtaWrap {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .mobileCtaWrap {
+    display: none;
+  }
+}
+
+.bannerCtaBtn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin-bottom: 0;
+  padding: 0.625rem 0.75rem 0.625rem 1.35rem;
+  border-radius: 9999px;
+  background-color: #5C3D2E;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(92, 61, 46, 0.22);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-@media (min-width: 640px) {
-  .buttonGroup {
-    gap: 1rem;
+@media (min-width: 1024px) {
+  .bannerCtaBtn {
+    font-size: 0.95rem;
+    padding: 0.7rem 0.8rem 0.7rem 1.5rem;
   }
 }
 
-.primaryButton {
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
-  background-color: #6D4C3D;
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease-in-out;
-  transform: translateY(0);
-}
-
-.primaryButton:hover {
-  background-color: #5A3E31;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+.bannerCtaBtn:hover {
+  background-color: #492F22;
   transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(73, 47, 34, 0.28);
 }
 
-.primaryButton:active {
+.bannerCtaBtn:active {
   transform: translateY(0);
 }
 
-.whatsappButton {
-  padding: 0.75rem 1.5rem;
+.ctaPlayCircle {
+  width: 1.55rem;
+  height: 1.55rem;
   border-radius: 9999px;
-  background-color: #ffffff;
-  color: #6D4C3D;
-  border: 1px solid #DACFBF;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease-in-out;
+  background-color: #FFFFFF;
+  color: #5C3D2E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
-.whatsappButton:hover {
+.bannerCtaBtn:hover .ctaPlayCircle {
+  transform: translateY(2px);
+}
+
+/* ===== Palco das 3 Polaroids + Decorações ===== */
+.polaroidsStage {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.15rem 0.25rem 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .polaroidsStage {
+    max-width: 30rem;
+    padding: 1.25rem 0.5rem 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .polaroidsStage {
+    max-width: none;
+    padding: 1.25rem 0.5rem 1.25rem 1.5rem;
+    justify-content: flex-end;
+  }
+}
+
+.heartSmall {
+  display: none;
+  position: absolute;
+  left: -1.75rem;
+  top: 32%;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #8C6349;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .heartSmall {
+    display: block;
+  }
+}
+
+.sparkleLeft {
+  position: absolute;
+  bottom: 0.15rem;
+  left: 0.25rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #8C6349;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .sparkleLeft {
+    left: -0.5rem;
+    bottom: 0.5rem;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.sparkleRight {
+  position: absolute;
+  bottom: 0.1rem;
+  right: 0.15rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: #8C6349;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .sparkleRight {
+    right: -0.35rem;
+    bottom: 0.35rem;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
+.polaroidsGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.polaroidCard {
+  position: relative;
+  background-color: #FFFFFF;
+  padding: 0.3rem 0.3rem 0.95rem;
+  border-radius: 0.2rem;
+  border: 1px solid rgba(218, 207, 191, 0.55);
+  box-shadow: 0 10px 22px rgba(70, 45, 31, 0.14);
+  cursor: pointer;
+  flex: 1 1 0;
+  max-width: 7.75rem;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .polaroidCard {
+    padding: 0.4rem 0.4rem 1.25rem;
+    max-width: 9.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .polaroidCard {
+    padding: 0.45rem 0.45rem 1.45rem;
+    max-width: 10.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .polaroidCard {
+    padding: 0.5rem 0.5rem 1.65rem;
+    max-width: 12.25rem;
+  }
+}
+
+.polaroidFirst {
+  transform: rotate(3deg) translateY(-4px);
+  z-index: 2;
+  margin-right: -0.55rem;
+}
+
+.polaroidSecond {
+  transform: rotate(-3.5deg) translateY(10px);
+  z-index: 3;
+}
+
+.polaroidThird {
+  transform: rotate(2.5deg) translateY(-6px);
+  z-index: 1;
+  margin-left: -0.55rem;
+}
+
+@media (min-width: 768px) {
+  .polaroidFirst {
+    margin-right: -0.75rem;
+  }
+
+  .polaroidSecond {
+    transform: rotate(-3.5deg) translateY(16px);
+  }
+
+  .polaroidThird {
+    margin-left: -0.75rem;
+  }
+}
+
+.polaroidCard:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.05);
+  box-shadow: 0 18px 34px rgba(70, 45, 31, 0.22);
+  z-index: 20;
+}
+
+.polaroidFrame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
   background-color: #F5EDE4;
 }
 
-.valuePropsGrid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(232, 223, 213, 0.8);
-  text-align: left;
-}
-
-@media (min-width: 640px) {
-  .valuePropsGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.valuePropCard {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  background-color: rgba(255, 255, 255, 0.6);
-}
-
-.propIcon {
-  color: #C89B6D;
-  flex-shrink: 0;
-}
-
-.propTitle {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #2D231E;
-  margin: 0;
-}
-
-.propSubtitle {
-  font-size: 13px;
-  color: #7C6E64;
-  margin: 0;
-}
-.propInfos{
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.9em;
-}
-
-.heroDivider {
+.polaroidImg {
   width: 100%;
-  border-top: 1px dashed rgba(218, 207, 191, 0.75);
-  margin-top: 2rem;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fita washi listrada no topo de cada polaroid */
+.washiTape {
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 3.1rem;
+  height: 0.85rem;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D6BE9F 0px,
+    #D6BE9F 4px,
+    #EFE3D2 4px,
+    #EFE3D2 8px
+  );
+  opacity: 0.92;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(70, 45, 31, 0.12);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .washiTape {
+    top: -0.55rem;
+    width: 4.1rem;
+    height: 1.05rem;
+  }
+}
+
+.tapeFirst {
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.tapeSecond {
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.tapeThird {
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* ===== Divisória pontilhada entre Banner e Como Funciona ===== */
+.sectionDividerWrap {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
 }
 
 @media (min-width: 640px) {
-  .heroDivider {
-    margin-top: 2.75rem;
+  .sectionDividerWrap {
+    padding: 0 1.5rem;
   }
+}
+
+@media (min-width: 1024px) {
+  .sectionDividerWrap {
+    padding: 0 2.5rem;
+  }
+}
+
+.sectionDivider {
+  width: 100%;
+  border-top: 1px dashed rgba(196, 168, 142, 0.6);
+}
+
+/* ===== Seção "Como funciona" ===== */
+.stepsWrapper {
+  position: relative;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.75rem 1rem 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .stepsWrapper {
+    padding: 2.25rem 1.5rem 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stepsWrapper {
+    padding: 2.25rem 2rem 3rem;
+  }
+}
+
+.stepsDecorBlobLeft,
+.stepsDecorBlobRight {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stepsDecorBlobLeft {
+  width: 14rem;
+  height: 14rem;
+  left: -3.5rem;
+  top: 0.5rem;
+  background: radial-gradient(circle, rgba(226, 200, 174, 0.34) 0%, rgba(226, 200, 174, 0) 70%);
+}
+
+.stepsDecorBlobRight {
+  width: 15rem;
+  height: 15rem;
+  right: -3.5rem;
+  bottom: -1rem;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 70%);
 }
 
 .stepsSection {
+  position: relative;
+  z-index: 1;
   max-width: 48rem;
   margin-left: auto;
   margin-right: auto;
-  padding-top: 1.75rem;
 }
 
-@media (min-width: 640px) {
-  .stepsSection {
-    padding-top: 2.25rem;
+.stepsSparkleTopLeft {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.5rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: rgba(140, 99, 73, 0.55);
+  pointer-events: none;
+}
+
+.stepsHeartTopRight {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  color: rgba(140, 99, 73, 0.45);
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.stepsSparkleBottomRight {
+  display: none;
+  position: absolute;
+  bottom: -0.75rem;
+  right: -1.75rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: rgba(140, 99, 73, 0.5);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .stepsSparkleTopLeft {
+    left: -2rem;
+    top: 0.5rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .stepsHeartTopRight {
+    right: -1.75rem;
+    top: 1rem;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .stepsSparkleBottomRight {
+    display: block;
   }
 }
 
 .stepsHeader {
-  margin-bottom: 1.25rem;
+  margin: 0 auto 1.25rem;
   text-align: center;
+  max-width: fit-content;
+  padding: 0.4rem 1.75rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 246, 238, 0.98) 58%,
+    rgba(251, 246, 238, 0) 100%
+  );
 }
 
 .stepsTag {
@@ -310,9 +695,9 @@
 }
 
 .stepCard {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(224, 221, 219, 0.9);
+  border: 1px solid rgba(224, 213, 202, 0.95);
   border-radius: 0.875rem;
   padding: 1rem 0.875rem;
   display: flex;
@@ -320,7 +705,9 @@
   align-items: center;
   text-align: center;
   transition: all 0.2s ease-in-out;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px   rgba(0, 0, 0, 0.02);
+  box-shadow:
+    0 6px 16px -4px rgba(70, 45, 31, 0.08),
+    0 2px 4px -1px rgba(70, 45, 31, 0.03);
 }
 
 .stepIconWrap {
