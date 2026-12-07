@@ -58,6 +58,7 @@ export function StorefrontHome({
   const [searchQuery, setSearchQuery] = useState("");
   const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [categoriesList, setCategoriesList] = useState<Category[]>(CATEGORIES);
+  const [topRequestedProductIds, setTopRequestedProductIds] = useState<string[]>([]);
   const [clientDate, setClientDate] = useState<Date | null>(null);
   const openedFromUrlRef = useRef(false);
   const priceMenuRef = useRef<HTMLDivElement>(null);
@@ -124,6 +125,13 @@ export function StorefrontHome({
           setProductsList(parsedProds);
         }
       }
+      const cachedTopRequested = localStorage.getItem("we_cached_top_requested");
+      if (cachedTopRequested) {
+        const parsedTop = JSON.parse(cachedTopRequested);
+        if (Array.isArray(parsedTop)) {
+          setTopRequestedProductIds(parsedTop);
+        }
+      }
     } catch {
     }
 
@@ -148,6 +156,15 @@ export function StorefrontHome({
             setCategoriesList(data.categories);
             try {
               localStorage.setItem("we_cached_categories", JSON.stringify(data.categories));
+            } catch {}
+          }
+          if (Array.isArray(data.topRequestedProductIds)) {
+            setTopRequestedProductIds(data.topRequestedProductIds);
+            try {
+              localStorage.setItem(
+                "we_cached_top_requested",
+                JSON.stringify(data.topRequestedProductIds)
+              );
             } catch {}
           }
         }
@@ -290,6 +307,7 @@ export function StorefrontHome({
 
       <HeroBanner
         products={productsList}
+        topRequestedProductIds={topRequestedProductIds}
         onSelectProduct={(product) => openCustomizationModal(product)}
       />
 

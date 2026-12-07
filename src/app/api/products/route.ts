@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAllProducts, getAllCategories } from '@/lib/productsStore';
+import { getTopRequestedProductIds } from '@/lib/topRequested';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -10,8 +11,10 @@ export async function GET(request: Request) {
       getAllProducts(),
       getAllCategories(),
     ]);
+    const topRequestedProductIds = await getTopRequestedProductIds(products, 3);
+
     return NextResponse.json(
-      { success: true, products, categories },
+      { success: true, products, categories, topRequestedProductIds },
       {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',

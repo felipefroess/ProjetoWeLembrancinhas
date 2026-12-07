@@ -8,15 +8,20 @@ import styles from './HeroBanner.module.css';
 
 interface HeroBannerProps {
   products?: Product[];
+  topRequestedProductIds?: string[];
   onSelectProduct?: (product: Product) => void;
 }
 
-function selectShowcaseProducts(products: Product[]): Product[] {
+function selectShowcaseProducts(
+  products: Product[],
+  topRequestedProductIds: string[] = []
+): Product[] {
   const valid = products.filter(
     (p) => Boolean(p.image) && !p.image.includes('placeholder')
   );
   if (valid.length <= 3) return valid;
 
+  const validById = new Map(valid.map((p) => [p.id, p]));
   const picked: Product[] = [];
   const usedIds = new Set<string>();
   const usedCategories = new Set<string>();
@@ -29,10 +34,14 @@ function selectShowcaseProducts(products: Product[]): Product[] {
     usedCategories.add(candidate.category);
   };
 
-  // 1. Destaque principal: Mais Vendido definido no painel
+  // 1. Prioridade máxima: os 3 produtos reais mais pedidos do Dashboard (em ordem de ranking)
+  for (const id of topRequestedProductIds) {
+    tryAdd(validById.get(id), false);
+  }
+
+  // 2. Fallback caso ainda haja menos de 3 produtos com pedidos registrados
   tryAdd(valid.find((p) => p.isBestSeller));
 
-  // 2. Produtos populares / em destaque de categorias diferentes para dar variedade visual
   const prioritized = valid.filter((p) => p.popular || p.featured);
   for (const item of prioritized) {
     tryAdd(item, true);
@@ -40,7 +49,6 @@ function selectShowcaseProducts(products: Product[]): Product[] {
   for (const item of valid) {
     tryAdd(item, true);
   }
-  // 3. Completa até 3 mesmo repetindo categoria, se necessário
   for (const item of prioritized) {
     tryAdd(item, false);
   }
@@ -53,11 +61,12 @@ function selectShowcaseProducts(products: Product[]): Product[] {
 
 export function HeroBanner({
   products = PRODUCTS,
+  topRequestedProductIds = [],
   onSelectProduct,
 }: HeroBannerProps) {
   const showcaseProducts = useMemo(
-    () => selectShowcaseProducts(products),
-    [products]
+    () => selectShowcaseProducts(products, topRequestedProductIds),
+    [products, topRequestedProductIds]
   );
 
   const scrollToCatalog = () => {
@@ -166,8 +175,8 @@ export function HeroBanner({
                       type="button"
                       onClick={() => handlePolaroidClick(product)}
                       className={`${styles.polaroidCard} ${slotClass}`}
-                      title={`Ver e personalizar: ${product.name}`}
-                      aria-label={`Personalizar ${product.name}`}
+                      title={`${index + 1}º mais pedido: ${product.name} — Clique para personalizar`}
+                      aria-label={`${index + 1}º mais pedido: ${product.name}`}
                     >
                       <span
                         className={`${styles.washiTape} ${tapeClass}`}
