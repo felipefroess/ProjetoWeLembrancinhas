@@ -24,11 +24,17 @@ import {
   resolveVariationForContext,
 } from "@/lib/search";
 import { getProductMinPrice, getVariationBasePrice } from "@/lib/pricing";
-import { PackageSearch, SlidersHorizontal } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  PackageSearch,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import styles from "@/app/Home.module.css";
 
 const PRICE_FILTER_OPTIONS: { label: string; maxPrice: number | null }[] = [
-  { label: "Todos", maxPrice: null },
+  { label: "Todos os preços", maxPrice: null },
   { label: "Até R$ 10", maxPrice: 10 },
   { label: "Até R$ 15", maxPrice: 15 },
   { label: "Até R$ 30", maxPrice: 30 },
@@ -48,11 +54,39 @@ export function StorefrontHome({
   const { openCustomizationModal } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("todos");
   const [selectedMaxPrice, setSelectedMaxPrice] = useState<number | null>(null);
+  const [isPriceMenuOpen, setIsPriceMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [categoriesList, setCategoriesList] = useState<Category[]>(CATEGORIES);
   const [clientDate, setClientDate] = useState<Date | null>(null);
   const openedFromUrlRef = useRef(false);
+  const priceMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isPriceMenuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        priceMenuRef.current &&
+        !priceMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsPriceMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsPriceMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isPriceMenuOpen]);
 
   useEffect(() => {
     setClientDate(new Date());
@@ -285,48 +319,87 @@ export function StorefrontHome({
               Clique em qualquer item para personalizar
             </p>
           </div>
-          <span className={styles.itemsCountBadge}>
-            {filteredProducts.length}{" "}
-            {filteredProducts.length === 1
-              ? "modelo encontrado"
-              : "modelos disponíveis"}
-          </span>
-        </div>
+          <div className={styles.priceDropdownWrapper} ref={priceMenuRef}>
+            <div className={styles.priceDropdownTriggerRow}>
+              <button
+                type="button"
+                onClick={() => setIsPriceMenuOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isPriceMenuOpen}
+                className={
+                  selectedMaxPrice !== null
+                    ? styles.priceDropdownTriggerActive
+                    : styles.priceDropdownTrigger
+                }
+              >
+                <SlidersHorizontal size={14} aria-hidden="true" />
+                <span>
+                  {selectedMaxPrice !== null
+                    ? `Até R$ ${selectedMaxPrice}`
+                    : "Filtrar por preço"}
+                </span>
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  className={`${styles.priceDropdownChevron} ${
+                    isPriceMenuOpen ? styles.priceDropdownChevronOpen : ""
+                  }`}
+                />
+              </button>
 
-        <div
-          className={styles.priceFilterBar}
-          role="group"
-          aria-label="Filtrar por preço"
-        >
-          <span className={styles.priceFilterLabel}>
-            <SlidersHorizontal size={13} aria-hidden="true" />
-            <span>Filtrar por preço:</span>
-          </span>
-          <div className={styles.priceFilterButtons}>
-            {PRICE_FILTER_OPTIONS.map((option) => {
-              const isSelected = selectedMaxPrice === option.maxPrice;
-              return (
+              {selectedMaxPrice !== null && (
                 <button
-                  key={option.label}
                   type="button"
-                  aria-pressed={isSelected}
-                  onClick={() =>
-                    setSelectedMaxPrice(
-                      isSelected && option.maxPrice !== null
-                        ? null
-                        : option.maxPrice
-                    )
-                  }
-                  className={
-                    isSelected
-                      ? styles.priceFilterBtnActive
-                      : styles.priceFilterBtn
-                  }
+                  onClick={() => {
+                    setSelectedMaxPrice(null);
+                    setIsPriceMenuOpen(false);
+                  }}
+                  className={styles.priceClearBtn}
+                  aria-label="Limpar filtro de preço"
+                  title="Limpar filtro de preço"
                 >
-                  {option.label}
+                  <X size={13} aria-hidden="true" />
                 </button>
-              );
-            })}
+              )}
+            </div>
+
+            {isPriceMenuOpen && (
+              <div
+                className={styles.priceDropdownMenu}
+                role="listbox"
+                aria-label="Opções de preço"
+              >
+                {PRICE_FILTER_OPTIONS.map((option) => {
+                  const isSelected = selectedMaxPrice === option.maxPrice;
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        setSelectedMaxPrice(option.maxPrice);
+                        setIsPriceMenuOpen(false);
+                      }}
+                      className={
+                        isSelected
+                          ? styles.priceDropdownOptionActive
+                          : styles.priceDropdownOption
+                      }
+                    >
+                      <span>{option.label}</span>
+                      {isSelected && (
+                        <Check
+                          size={14}
+                          aria-hidden="true"
+                          className={styles.priceDropdownCheck}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
