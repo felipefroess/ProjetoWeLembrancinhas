@@ -210,20 +210,28 @@
 .instagramLink {
   display: none;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 0.75rem;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1;
   color: #6D4C3D;
   border: 1px solid #DACFBF;
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
 
+.instagramLink span {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
 @media (min-width: 640px) {
   .instagramLink {
-    display: flex;
+    display: inline-flex;
   }
 }
 
@@ -233,6 +241,8 @@
 
 .instagramIcon {
   color: #C89B6D;
+  display: block;
+  flex-shrink: 0;
 }
 
 .cartButton {
