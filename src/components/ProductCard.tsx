@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Product, ProductVariation } from '@/types';
 import { useCart } from '@/context/CartContext';
-import { Tag, Heart } from 'lucide-react';
+import { Tag, Heart, Layers } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
 import { getVariationBasePrice, parsePriceValue } from '@/lib/pricing';
 import styles from './ProductCard.module.css';
@@ -119,16 +119,7 @@ export function ProductCard({
             </span>
           )}
           {hasQuantityDiscounts && (
-            <span style={{
-              background: '#ecfdf5',
-              color: '#065f46',
-              border: '1px solid #a7f3d0',
-              padding: '2px 7px',
-              borderRadius: '9999px',
-              fontSize: '0.68rem',
-              fontWeight: 700,
-              boxShadow: '0 1px 2px rgba(0,0,0,0.06)'
-            }}>
+            <span className={styles.wholesaleBadge}>
               Atacado
             </span>
           )}
@@ -138,6 +129,16 @@ export function ProductCard({
             </span>
           )}
         </div>
+
+        {product.variations && product.variations.length > 1 && (
+          <span
+            className={styles.modelsCountBadge}
+            title={`${product.variations.length} modelos disponíveis`}
+          >
+            <Layers size={9} aria-hidden="true" />
+            <span>{product.variations.length} modelos</span>
+          </span>
+        )}
 
         {resolvedCategoryName && (
           <div className={styles.categoryBadge} title={`Categoria: ${resolvedCategoryName}`}>
@@ -149,7 +150,7 @@ export function ProductCard({
 
       <div className={styles.cardContent}>
         <div>
-          <h3 className={styles.productName}>
+          <h3 className={styles.productName} onClick={handleOpenModal}>
             {product.name}
           </h3>
           <p className={styles.productDescription}>
@@ -186,9 +187,9 @@ export function ProductCard({
         </div>
 
         <div className={styles.cardFooter}>
-          <div>
+          <div className={styles.priceBlock}>
             {Boolean(product.originalPrice && product.originalPrice > displayPrice) && (
-              <span style={{ display: 'block', fontSize: '0.72rem', textDecoration: 'line-through', color: '#9ca3af', lineHeight: 1.1 }}>
+              <span className={styles.originalPrice}>
                 De {product.originalPrice?.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
               </span>
             )}
@@ -201,7 +202,7 @@ export function ProductCard({
               {formattedPrice}
             </span>
             {Boolean(lowestTierPrice && lowestTierPrice < displayPrice) && (
-              <span style={{ display: 'block', fontSize: '0.72rem', color: '#059669', fontWeight: 700, marginTop: 2 }}>
+              <span className={styles.wholesaleNote}>
                 Até {lowestTierPrice?.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} no atacado
               </span>
             )}

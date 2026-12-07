@@ -239,31 +239,38 @@
 }
 
 .productsGridSingle {
-  max-width: 24rem;
+  max-width: 14rem;
+}
+
+@media (min-width: 640px) {
+  .productsGridSingle {
+    max-width: 24rem;
+  }
 }
 
 .productsGridDouble {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   max-width: 42rem;
 }
 
 @media (min-width: 640px) {
   .productsGridDouble {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
 .productsGridMulti {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .productsGridMulti {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
