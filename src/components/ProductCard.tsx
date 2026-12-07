@@ -212,7 +212,7 @@ export function ProductCard({
             onClick={handleOpenModal}
             className={styles.customizeButton}
           >
-            <Heart size={13} className={styles.heartIcon} />
+            <Heart size={14} className={styles.heartIcon} />
             <span>Personalizar</span>
           </button>
         </div>
