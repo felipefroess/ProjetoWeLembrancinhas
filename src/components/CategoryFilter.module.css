@@ -1,17 +1,92 @@
 .filterSection {
+  position: relative;
+  overflow: hidden;
   padding-top: 1.5rem;
   padding-bottom: 1.125rem;
   border-bottom: 1px solid #e8dfd5;
-  background-color: #faf7f2;
+  background-color: #FBF6EE;
+  background-image:
+    radial-gradient(circle, rgba(186, 152, 122, 0.14) 1.6px, transparent 2px),
+    radial-gradient(circle, rgba(186, 152, 122, 0.14) 1.6px, transparent 2px);
+  background-size: 34px 34px;
+  background-position: 0 0, 17px 17px;
   font-family: var(--font-sans);
 }
 
+@media (min-width: 768px) {
+  .filterSection {
+    background-image:
+      radial-gradient(circle, rgba(186, 152, 122, 0.14) 1.8px, transparent 2.2px),
+      radial-gradient(circle, rgba(186, 152, 122, 0.14) 1.8px, transparent 2.2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+  }
+}
+
+.decorBlobLeft,
+.decorBlobRight {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decorBlobLeft {
+  width: 12rem;
+  height: 12rem;
+  left: -3rem;
+  top: -3.5rem;
+  background: radial-gradient(circle, rgba(226, 200, 174, 0.28) 0%, rgba(226, 200, 174, 0) 70%);
+}
+
+.decorBlobRight {
+  width: 13rem;
+  height: 13rem;
+  right: -3.5rem;
+  bottom: -4.5rem;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
+}
+
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
+}
+
+.decorSparkleLeft,
+.decorHeartRight {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decorSparkleLeft {
+  top: 0.15rem;
+  left: -0.75rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  color: rgba(140, 99, 73, 0.45);
+}
+
+.decorHeartRight {
+  bottom: 0.35rem;
+  right: -0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: rgba(140, 99, 73, 0.4);
+  transform: rotate(12deg);
+}
+
+@media (min-width: 1024px) {
+  .decorSparkleLeft,
+  .decorHeartRight {
+    display: block;
+  }
 }
 
 @media (min-width: 640px) {
@@ -102,12 +177,12 @@
 
 .fadeLeft {
   left: 0;
-  background: linear-gradient(to right, #faf7f2 20%, rgba(250, 247, 242, 0));
+  background: linear-gradient(to right, #FBF6EE 20%, rgba(251, 246, 238, 0));
 }
 
 .fadeRight {
   right: 0;
-  background: linear-gradient(to left, #faf7f2 20%, rgba(250, 247, 242, 0));
+  background: linear-gradient(to left, #FBF6EE 20%, rgba(251, 246, 238, 0));
 }
 
 .categoriesList {

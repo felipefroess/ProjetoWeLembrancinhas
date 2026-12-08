@@ -324,7 +324,38 @@ export function StorefrontHome({
         />
       </div>
 
-      <main className={styles.mainCatalog}>
+      <section className={styles.catalogSection}>
+        <div className={styles.catalogDecorBlobTopLeft} aria-hidden="true" />
+        <div className={styles.catalogDecorBlobMidRight} aria-hidden="true" />
+        <div className={styles.catalogDecorBlobBottomLeft} aria-hidden="true" />
+
+        <main className={styles.mainCatalog}>
+          <svg
+            className={styles.catalogSparkleTopLeft}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" />
+          </svg>
+
+          <svg
+            className={styles.catalogHeartTopRight}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+
+          <svg
+            className={styles.catalogSparkleBottomRight}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" />
+          </svg>
         <div className={styles.catalogHeader}>
           <div>
             <h2 className={styles.catalogTitle}>
@@ -504,7 +535,8 @@ export function StorefrontHome({
             </button>
           </div>
         )}
-      </main>
+        </main>
+      </section>
 
       <ProductModal categoryNameMap={categoryNameMap} />
       <CartDrawer />
