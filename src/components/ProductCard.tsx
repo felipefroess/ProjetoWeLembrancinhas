@@ -1,12 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Product, ProductVariation } from '@/types';
+import { CategoryId, Product, ProductVariation } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { Tag, Heart, Layers } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
 import { getVariationBasePrice, parsePriceValue } from '@/lib/pricing';
-import { getVariationCategoryNames, resolveCategoryName } from '@/lib/search';
+import {
+  getVariationCategoryNames,
+  getVariationsForCategory,
+  resolveCategoryName,
+} from '@/lib/search';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -15,6 +19,7 @@ interface ProductCardProps {
   categoryName?: string;
   categoryNames?: string[];
   categoryNameMap?: Map<string, string>;
+  activeCategoryId?: CategoryId;
   preferredVariationId?: string;
 }
 
@@ -24,10 +29,16 @@ export function ProductCard({
   categoryName,
   categoryNames,
   categoryNameMap,
+  activeCategoryId,
   preferredVariationId,
 }: ProductCardProps) {
   const { openCustomizationModal } = useCart();
-  const syncKey = `${product.id}_${preferredVariationId || ''}`;
+  const visibleVariations = getVariationsForCategory(
+    product,
+    activeCategoryId,
+    categoryNameMap
+  );
+  const syncKey = `${product.id}_${activeCategoryId || 'todos'}_${preferredVariationId || ''}`;
   const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
   const [userSelectedVariationId, setUserSelectedVariationId] = useState<string | null>(null);
 
@@ -36,9 +47,16 @@ export function ProductCard({
     setUserSelectedVariationId(null);
   }
 
-  const activeVariationId = userSelectedVariationId ?? preferredVariationId ?? null;
+  const scopedPreferredVariationId =
+    preferredVariationId && visibleVariations.some((v) => v.id === preferredVariationId)
+      ? preferredVariationId
+      : activeCategoryId && activeCategoryId !== 'todos' && visibleVariations.length === 1
+        ? visibleVariations[0].id
+        : null;
+
+  const activeVariationId = userSelectedVariationId ?? scopedPreferredVariationId ?? null;
   const selectedVariation = activeVariationId
-    ? product.variations?.find((v) => v.id === activeVariationId) || null
+    ? visibleVariations.find((v) => v.id === activeVariationId) || null
     : null;
   const currentImage =
     (selectedVariation?.images && selectedVariation.images.length > 0
@@ -78,7 +96,7 @@ export function ProductCard({
 
   const rawProductPrice = parsePriceValue(product.price);
 
-  const allVariationPrices = (product.variations || [])
+  const allVariationPrices = visibleVariations
     .map((v) => getVariationBasePrice(product, v))
     .filter((p) => p > 0);
 
@@ -114,7 +132,7 @@ export function ProductCard({
   };
 
   const handleOpenModal = () => {
-    openCustomizationModal(product, selectedVariation?.id);
+    openCustomizationModal(product, selectedVariation?.id, activeCategoryId);
   };
 
   return (
@@ -157,13 +175,13 @@ export function ProductCard({
           )}
         </div>
 
-        {product.variations && product.variations.length > 1 && (
+        {visibleVariations.length > 1 && (
           <span
             className={styles.modelsCountBadge}
-            title={`${product.variations.length} modelos disponíveis`}
+            title={`${visibleVariations.length} modelos disponíveis`}
           >
             <Layers size={9} aria-hidden="true" />
-            <span>{product.variations.length} modelos</span>
+            <span>{visibleVariations.length} modelos</span>
           </span>
         )}
 
@@ -184,11 +202,11 @@ export function ProductCard({
             {displayDescription}
           </p>
 
-          {product.variations && product.variations.length > 0 && (
+          {visibleVariations.length > 1 && (
             <div className={styles.variationsRow}>
               <span className={styles.variationsLabel}>Modelos:</span>
               <div className={styles.variationsList}>
-                {product.variations.map((v) => {
+                {visibleVariations.map((v) => {
                   const isSelected = selectedVariation?.id === v.id;
                   const variationPrice = getVariationBasePrice(product, v);
                   return (

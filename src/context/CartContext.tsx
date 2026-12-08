@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product, CartItem, CustomizationOptions, CustomerOrderData, AppliedCoupon } from '@/types';
+import { Product, CategoryId, CartItem, CustomizationOptions, CustomerOrderData, AppliedCoupon } from '@/types';
 import { STORE_CONFIG } from '@/data/products';
 import { trackProductClick } from '@/lib/tracking';
 import { calculateUnitPrice, parsePriceValue } from '@/lib/pricing';
@@ -24,7 +24,7 @@ interface CartContextType {
   removeCoupon: () => void;
   openCart: () => void;
   closeCart: () => void;
-  openCustomizationModal: (product: Product, initialVariationId?: string) => void;
+  openCustomizationModal: (product: Product, initialVariationId?: string, activeCategoryId?: CategoryId) => void;
   closeCustomizationModal: () => void;
   openCheckout: () => void;
   closeCheckout: () => void;
@@ -34,6 +34,7 @@ interface CartContextType {
   clearCart: () => void;
   generateWhatsAppOrderUrl: (orderData: CustomerOrderData) => string;
   selectedVariationIdForCustomization?: string | null;
+  selectedCategoryForCustomization?: CategoryId | null;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -60,6 +61,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedProductForCustomization, setSelectedProductForCustomization] = useState<Product | null>(null);
   const [selectedVariationIdForCustomization, setSelectedVariationIdForCustomization] = useState<string | null>(null);
+  const [selectedCategoryForCustomization, setSelectedCategoryForCustomization] = useState<CategoryId | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -105,9 +107,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
 
-  const openCustomizationModal = (product: Product, initialVariationId?: string) => {
+  const openCustomizationModal = (
+    product: Product,
+    initialVariationId?: string,
+    activeCategoryId?: CategoryId
+  ) => {
     setSelectedProductForCustomization(product);
     setSelectedVariationIdForCustomization(initialVariationId || null);
+    setSelectedCategoryForCustomization(
+      activeCategoryId && activeCategoryId !== 'todos' ? activeCategoryId : null
+    );
     setIsCustomizingModalOpen(true);
     trackProductClick(product);
   };
@@ -115,6 +124,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const closeCustomizationModal = () => {
     setSelectedProductForCustomization(null);
     setSelectedVariationIdForCustomization(null);
+    setSelectedCategoryForCustomization(null);
     setIsCustomizingModalOpen(false);
   };
 
@@ -427,6 +437,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         isCheckoutOpen,
         selectedProductForCustomization,
         selectedVariationIdForCustomization,
+        selectedCategoryForCustomization,
         totalItems,
         subtotalAmount,
         appliedCoupon,

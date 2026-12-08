@@ -14,12 +14,16 @@ import { useCart } from '@/context/CartContext';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { STORE_CONFIG, PRODUCTS } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
-import { Product, Category, CategoryId } from '@/types';
+import { Product, ProductVariation, Category, CategoryId } from '@/types';
+import { getVariationBasePrice, parsePriceValue } from '@/lib/pricing';
 import {
   getProductCategoryNames,
+  getVariationsForCategory,
   matchesCategoryLabel,
   matchesProductSearch,
   normalizeSearchText,
+  productMatchesCategory,
+  resolveCategoryName,
   resolveVariationForContext,
 } from '@/lib/search';
 import styles from './Header.module.css';
@@ -29,20 +33,23 @@ interface HeaderProps {
   setSearchQuery: (query: string) => void;
   products?: Product[];
   categories?: Category[];
+  selectedCategory?: CategoryId;
   onSelectCategory?: (categoryId: CategoryId) => void;
 }
 
-function formatProductPrice(product: Product): string {
-  const rawPrice = typeof product.price === 'number' ? product.price : parseFloat(String(product.price || 0)) || 0;
-  const variationPrices = product.variations
-    ?.map((v) => (typeof v.price === 'number' ? v.price : parseFloat(String(v.price || 0))))
-    .filter((p): p is number => typeof p === 'number' && !isNaN(p) && p > 0);
-  const hasVariations = variationPrices && variationPrices.length > 0;
-  const hasVaryingPrices = Boolean(
-    variationPrices &&
-      variationPrices.length > 1 &&
-      Math.min(...variationPrices) !== Math.max(...variationPrices)
-  );
+function formatProductPrice(
+  product: Product,
+  scopedVariations?: ProductVariation[]
+): string {
+  const rawPrice = parsePriceValue(product.price);
+  const sourceVariations = scopedVariations ?? product.variations ?? [];
+  const variationPrices = sourceVariations
+    .map((v) => getVariationBasePrice(product, v))
+    .filter((p) => p > 0);
+  const hasVariations = variationPrices.length > 0;
+  const hasVaryingPrices =
+    variationPrices.length > 1 &&
+    Math.min(...variationPrices) !== Math.max(...variationPrices);
   const minPrice = hasVariations ? Math.min(...variationPrices) : rawPrice;
   const formatted = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -56,6 +63,7 @@ export function Header({
   setSearchQuery,
   products = PRODUCTS,
   categories = CATEGORIES,
+  selectedCategory = 'todos',
   onSelectCategory,
 }: HeaderProps) {
   const { totalItems, openCart, openCustomizationModal } = useCart();
@@ -136,11 +144,6 @@ export function Header({
     } else if (e.key === 'Escape') {
       setIsDropdownOpen(false);
     }
-  };
-
-  const handleProductClick = (product: Product) => {
-    setIsDropdownOpen(false);
-    openCustomizationModal(product);
   };
 
   const handleCategoryClick = (catId: CategoryId) => {
@@ -237,13 +240,44 @@ export function Header({
                 </div>
 
                 {matchedProducts.map((p) => {
-                  const { variation: matchedVar, displayCategoryId } =
-                    resolveVariationForContext(p, 'todos', searchQuery, categoryNameMap);
-                  const allCategoryNames = getProductCategoryNames(
+                  const queryContext = resolveVariationForContext(
                     p,
-                    categoryNameMap,
-                    displayCategoryId
+                    'todos',
+                    searchQuery,
+                    categoryNameMap
                   );
+                  const effectiveCategoryContext =
+                    queryContext.matchedCategoryId ||
+                    (selectedCategory !== 'todos' &&
+                    productMatchesCategory(p, selectedCategory)
+                      ? selectedCategory
+                      : undefined);
+                  const { variation: matchedVar, displayCategoryId } =
+                    effectiveCategoryContext
+                      ? resolveVariationForContext(
+                          p,
+                          effectiveCategoryContext,
+                          searchQuery,
+                          categoryNameMap
+                        )
+                      : queryContext;
+                  const scopedVariations = getVariationsForCategory(
+                    p,
+                    effectiveCategoryContext,
+                    categoryNameMap
+                  );
+                  const allCategoryNames = effectiveCategoryContext
+                    ? [
+                        resolveCategoryName(
+                          effectiveCategoryContext,
+                          categoryNameMap
+                        ),
+                      ].filter(Boolean)
+                    : getProductCategoryNames(
+                        p,
+                        categoryNameMap,
+                        displayCategoryId
+                      );
                   const MAX_VISIBLE_CATEGORIES = 3;
                   const visibleCategories = allCategoryNames.slice(
                     0,
@@ -257,7 +291,10 @@ export function Header({
                     (matchedVar?.images && matchedVar.images.length > 0
                       ? matchedVar.images[0]
                       : matchedVar?.image) || p.image;
-                  const priceFormatted = formatProductPrice(p);
+                  const priceFormatted = formatProductPrice(
+                    p,
+                    scopedVariations
+                  );
 
                   return (
                     <div
@@ -265,7 +302,11 @@ export function Header({
                       className={styles.dropdownItem}
                       onClick={() => {
                         setIsDropdownOpen(false);
-                        openCustomizationModal(p, matchedVar?.id);
+                        openCustomizationModal(
+                          p,
+                          matchedVar?.id,
+                          effectiveCategoryContext
+                        );
                       }}
                       role="button"
                       tabIndex={0}

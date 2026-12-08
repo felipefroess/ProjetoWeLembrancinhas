@@ -20,6 +20,7 @@ import {
 import { Category, CategoryId, Product } from "@/types";
 import {
   getProductCategoryNames,
+  getVariationsForCategory,
   matchesProductSearch,
   productMatchesCategory,
   resolveVariationForContext,
@@ -241,9 +242,11 @@ export function StorefrontHome({
 
       let matchesPrice = true;
       if (selectedMaxPrice !== null) {
-        if (selectedCategory !== "todos" && product.category !== selectedCategory) {
-          const matchingVars = (product.variations || []).filter((v) =>
-            v.categories?.includes(selectedCategory)
+        if (selectedCategory !== "todos") {
+          const matchingVars = getVariationsForCategory(
+            product,
+            selectedCategory,
+            categoryNameMap
           );
           const relevantPrices = matchingVars
             .map((v) => getVariationBasePrice(product, v))
@@ -303,6 +306,7 @@ export function StorefrontHome({
         setSearchQuery={setSearchQuery}
         products={productsList}
         categories={sortedCategories}
+        selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
 
@@ -428,26 +432,32 @@ export function StorefrontHome({
         {filteredProducts.length > 0 ? (
           <div className={gridClass}>
             {filteredProducts.map((product) => {
-              const { variation: matchedVar, displayCategoryId } =
-                resolveVariationForContext(
-                  product,
-                  selectedCategory,
-                  searchQuery,
-                  categoryNameMap
-                );
+              const {
+                variation: matchedVar,
+                displayCategoryId,
+                matchedCategoryId,
+              } = resolveVariationForContext(
+                product,
+                selectedCategory,
+                searchQuery,
+                categoryNameMap
+              );
+              const activeCategoryForCard =
+                selectedCategory !== "todos"
+                  ? selectedCategory
+                  : matchedCategoryId;
               const resolvedCatName =
                 categoryNameMap.get(displayCategoryId) ||
                 categoriesList.find((c) => c.id === displayCategoryId)?.name;
-              const resolvedCatNames =
-                selectedCategory === "todos"
-                  ? getProductCategoryNames(
-                      product,
-                      categoryNameMap,
-                      displayCategoryId
-                    )
-                  : resolvedCatName
-                    ? [resolvedCatName]
-                    : undefined;
+              const resolvedCatNames = activeCategoryForCard
+                ? resolvedCatName
+                  ? [resolvedCatName]
+                  : undefined
+                : getProductCategoryNames(
+                    product,
+                    categoryNameMap,
+                    displayCategoryId
+                  );
 
               return (
                 <ProductCard
@@ -456,6 +466,7 @@ export function StorefrontHome({
                   categoryName={resolvedCatName}
                   categoryNames={resolvedCatNames}
                   categoryNameMap={categoryNameMap}
+                  activeCategoryId={activeCategoryForCard}
                   preferredVariationId={matchedVar?.id}
                   isMostRequested={product.id === mostRequestedProductId || Boolean(product.isBestSeller)}
                 />
@@ -495,7 +506,7 @@ export function StorefrontHome({
         )}
       </main>
 
-      <ProductModal />
+      <ProductModal categoryNameMap={categoryNameMap} />
       <CartDrawer />
       <CheckoutModal />
       <WhatsappButton />

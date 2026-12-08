@@ -17,14 +17,20 @@ import {
   Share2
 } from 'lucide-react';
 import { calculateUnitPrice, getSortedQuantityDiscounts, getNextDiscountTier, getVariationBasePrice } from '@/lib/pricing';
+import { getVariationsForCategory } from '@/lib/search';
 import styles from './ProductModal.module.css';
 
-export function ProductModal() {
+interface ProductModalProps {
+  categoryNameMap?: Map<string, string>;
+}
+
+export function ProductModal({ categoryNameMap }: ProductModalProps = {}) {
   const {
     isCustomizingModalOpen,
     closeCustomizationModal,
     selectedProductForCustomization: product,
     selectedVariationIdForCustomization,
+    selectedCategoryForCustomization,
     addToCart,
   } = useCart();
 
@@ -56,16 +62,23 @@ export function ProductModal() {
       setNotes('');
       setCustomFieldValues({});
       setMissingFields({});
-      const initialVariation = (selectedVariationIdForCustomization && product.variations?.find((v) => v.id === selectedVariationIdForCustomization))
-        || product.variations?.[0]
-        || null;
+      const scopedVariations = getVariationsForCategory(
+        product,
+        selectedCategoryForCustomization,
+        categoryNameMap
+      );
+      const initialVariation =
+        (selectedVariationIdForCustomization &&
+          scopedVariations.find((v) => v.id === selectedVariationIdForCustomization)) ||
+        scopedVariations[0] ||
+        null;
       setSelectedVariation(initialVariation);
       const initialImg = initialVariation?.images?.[0] || initialVariation?.image || product.image;
       setSelectedImage(initialImg);
       setScale(1);
       setPosition({ x: 0, y: 0 });
     }
-  }, [product, selectedVariationIdForCustomization]);
+  }, [product, selectedVariationIdForCustomization, selectedCategoryForCustomization, categoryNameMap]);
 
   useEffect(() => {
     setScale(1);
@@ -151,7 +164,12 @@ export function ProductModal() {
     return null;
   }
 
-  const hasVariations = Boolean(product.variations && product.variations.length > 1);
+  const visibleVariations = getVariationsForCategory(
+    product,
+    selectedCategoryForCustomization,
+    categoryNameMap
+  );
+  const hasVariations = visibleVariations.length > 1;
   const baseVariationPrice = getVariationBasePrice(product, selectedVariation);
   const currentQuantity = quantity || product.minQuantity || 1;
   const currentPrice = calculateUnitPrice(product, currentQuantity, baseVariationPrice);
@@ -299,7 +317,7 @@ export function ProductModal() {
 
   const isFieldApplicable = (targetVariations?: string[], currentVariation?: ProductVariation | null): boolean => {
     if (!targetVariations || targetVariations.length === 0) return true;
-    if (!product?.variations || product.variations.length === 0) return true;
+    if (visibleVariations.length === 0) return true;
     if (!currentVariation) return false;
     return targetVariations.includes(currentVariation.id) || targetVariations.includes(currentVariation.name);
   };
@@ -565,7 +583,7 @@ export function ProductModal() {
             <div className={styles.rightColumn}>
               <form onSubmit={handleConfirm} id="customization-form" className={styles.formSpace}>
 
-                {hasVariations && product.variations && (
+                {hasVariations && visibleVariations.length > 1 && (
                   <div className={styles.variationsCard}>
                     <div className={styles.variationsHeader}>
                       <label className={styles.variationsTitle}>
@@ -579,7 +597,7 @@ export function ProductModal() {
                     </div>
 
                     <div className={styles.variationsGrid}>
-                      {product.variations.map((v) => {
+                      {visibleVariations.map((v) => {
                         const isSelected = selectedVariation?.id === v.id;
 
                         return (
