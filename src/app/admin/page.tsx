@@ -41,6 +41,11 @@ import {
   Menu
 } from 'lucide-react';
 import { Product, Category, ProductVariation, CustomFieldDefinition, QuantityDiscount } from '@/types';
+import {
+  renumberVariationsList,
+  remapVariationTargets,
+  normalizeProductVariations,
+} from '@/lib/variations';
 import OrdersProductionTab from './components/OrdersProductionTab';
 import CouponsTab from './components/CouponsTab';
 import StoreSettingsTab from './components/StoreSettingsTab';
@@ -699,14 +704,68 @@ export default function AdminDashboardPage() {
   };
 
   const handleAddVariation = () => {
-    setVariations((prev) => [
-      ...prev,
-      { name: `Modelo ${prev.length + 1}`, image: '', additionalImages: [], description: '', price: '', categories: [] },
-    ]);
+    const { variations: normalizedPrev, renameMap } = renumberVariationsList(variations);
+    const nextList = [
+      ...normalizedPrev,
+      {
+        name: `Modelo ${normalizedPrev.length + 1}`,
+        image: '',
+        additionalImages: [],
+        description: '',
+        price: '',
+        categories: [],
+      },
+    ];
+    setVariations(nextList);
+
+    if (renameMap.size > 0) {
+      setChildNameTargetVariations((prev) => remapVariationTargets(prev, renameMap));
+      setCustomFields((prev) =>
+        prev.map((field) =>
+          field.targetVariations && field.targetVariations.length > 0
+            ? { ...field, targetVariations: remapVariationTargets(field.targetVariations, renameMap) }
+            : field
+        )
+      );
+    }
   };
 
   const handleRemoveVariation = (index: number) => {
-    setVariations((prev) => prev.filter((_, i) => i !== index));
+    const removedName = (variations[index]?.name || '').trim();
+    const remaining = variations.filter((_, i) => i !== index);
+    const { variations: renumbered, renameMap } = renumberVariationsList(remaining);
+
+    setVariations(renumbered);
+    setNewVariationUrls((prev) => {
+      const next: Record<number, string> = {};
+      Object.entries(prev).forEach(([key, val]) => {
+        const k = Number(key);
+        if (k < index) next[k] = val;
+        else if (k > index) next[k - 1] = val;
+      });
+      return next;
+    });
+
+    const removedSet = removedName ? new Set([removedName]) : undefined;
+    if (removedSet || renameMap.size > 0) {
+      setChildNameTargetVariations((prev) =>
+        remapVariationTargets(prev, renameMap, removedSet)
+      );
+      setCustomFields((prev) =>
+        prev.map((field) =>
+          field.targetVariations && field.targetVariations.length > 0
+            ? {
+                ...field,
+                targetVariations: remapVariationTargets(
+                  field.targetVariations,
+                  renameMap,
+                  removedSet
+                ),
+              }
+            : field
+        )
+      );
+    }
   };
 
   const handleAddCustomField = () => {
@@ -901,11 +960,13 @@ export default function AdminDashboardPage() {
         isBestSeller: Boolean(isBestSeller),
       };
 
+      const normalizedSavedProduct = normalizeProductVariations(savedProductData);
+
       const res = await fetch('/api/admin/products', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          product: savedProductData,
+          product: normalizedSavedProduct,
           newCategoryName: isCreatingNewCategory ? newCategoryName : undefined,
         }),
       });

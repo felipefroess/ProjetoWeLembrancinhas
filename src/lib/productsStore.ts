@@ -5,6 +5,7 @@ import { PRODUCTS as DEFAULT_PRODUCTS } from '@/data/products';
 import { CATEGORIES as DEFAULT_CATEGORIES } from '@/data/categories';
 import { sql, isDbConfigured } from '@/server/db/client';
 import { getSeedMeta, markSeedMeta } from '@/lib/seedMeta';
+import { normalizeProductVariations } from '@/lib/variations';
 
 const CUSTOM_PRODUCTS_PATH = path.join(process.cwd(), 'src', 'data', 'custom-products.json');
 const CUSTOM_CATEGORIES_PATH = path.join(process.cwd(), 'src', 'data', 'custom-categories.json');
@@ -109,7 +110,7 @@ export async function getAllProducts(): Promise<Product[]> {
         (p) => !customIds.has(p.id) && !deletedIds.has(p.id)
       );
 
-      return [...filteredDefault, ...customProducts];
+      return [...filteredDefault, ...customProducts].map(normalizeProductVariations);
     } catch (err) {
       console.error('Erro ao buscar produtos no Neon, usando fallback local:', err);
     }
@@ -119,10 +120,11 @@ export async function getAllProducts(): Promise<Product[]> {
   const customIds = new Set(customProducts.map((p) => p.id));
   const filteredDefault = DEFAULT_PRODUCTS.filter((p) => !customIds.has(p.id));
 
-  return [...filteredDefault, ...customProducts];
+  return [...filteredDefault, ...customProducts].map(normalizeProductVariations);
 }
 
-export async function saveProduct(product: Product): Promise<Product> {
+export async function saveProduct(rawProduct: Product): Promise<Product> {
+  const product = normalizeProductVariations(rawProduct);
   if (isDbConfigured()) {
     const nowIso = new Date().toISOString();
     const payload = JSON.stringify(product);
