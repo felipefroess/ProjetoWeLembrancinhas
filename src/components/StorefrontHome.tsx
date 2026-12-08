@@ -19,6 +19,7 @@ import {
 } from "@/lib/seasonalEvents";
 import { Category, CategoryId, Product } from "@/types";
 import {
+  getProductCategoryNames,
   matchesProductSearch,
   productMatchesCategory,
   resolveVariationForContext,
@@ -437,12 +438,24 @@ export function StorefrontHome({
               const resolvedCatName =
                 categoryNameMap.get(displayCategoryId) ||
                 categoriesList.find((c) => c.id === displayCategoryId)?.name;
+              const resolvedCatNames =
+                selectedCategory === "todos"
+                  ? getProductCategoryNames(
+                      product,
+                      categoryNameMap,
+                      displayCategoryId
+                    )
+                  : resolvedCatName
+                    ? [resolvedCatName]
+                    : undefined;
 
               return (
                 <ProductCard
                   key={product.id}
                   product={product}
                   categoryName={resolvedCatName}
+                  categoryNames={resolvedCatNames}
+                  categoryNameMap={categoryNameMap}
                   preferredVariationId={matchedVar?.id}
                   isMostRequested={product.id === mostRequestedProductId || Boolean(product.isBestSeller)}
                 />

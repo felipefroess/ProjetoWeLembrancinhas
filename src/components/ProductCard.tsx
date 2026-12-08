@@ -6,12 +6,15 @@ import { useCart } from '@/context/CartContext';
 import { Tag, Heart, Layers } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
 import { getVariationBasePrice, parsePriceValue } from '@/lib/pricing';
+import { getVariationCategoryNames, resolveCategoryName } from '@/lib/search';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: Product;
   isMostRequested?: boolean;
   categoryName?: string;
+  categoryNames?: string[];
+  categoryNameMap?: Map<string, string>;
   preferredVariationId?: string;
 }
 
@@ -19,6 +22,8 @@ export function ProductCard({
   product,
   isMostRequested,
   categoryName,
+  categoryNames,
+  categoryNameMap,
   preferredVariationId,
 }: ProductCardProps) {
   const { openCustomizationModal } = useCart();
@@ -40,14 +45,36 @@ export function ProductCard({
       ? selectedVariation.images[0]
       : selectedVariation?.image) || product.image;
 
-  const resolvedCategoryName =
+  const fallbackPrimaryCategory =
     categoryName ||
+    categoryNameMap?.get(product.category) ||
     CATEGORIES.find((c) => c.id === product.category)?.name ||
-    (product.category && product.category !== 'todos'
-      ? (product.category.includes('anivers')
-          ? 'Aniversário Infantil'
-          : product.category.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '))
-      : '');
+    resolveCategoryName(product.category, categoryNameMap);
+
+  const displayedCategoryNames = (() => {
+    if (userSelectedVariationId && selectedVariation) {
+      const varNames = getVariationCategoryNames(
+        product,
+        selectedVariation,
+        categoryNameMap
+      );
+      if (varNames.length > 0) return varNames;
+    }
+    if (categoryNames && categoryNames.length > 0) {
+      return categoryNames;
+    }
+    return fallbackPrimaryCategory ? [fallbackPrimaryCategory] : [];
+  })();
+
+  const resolvedCategoryLabel =
+    displayedCategoryNames.length <= 2
+      ? displayedCategoryNames.join(' • ')
+      : `${displayedCategoryNames.slice(0, 2).join(' • ')} +${displayedCategoryNames.length - 2}`;
+
+  const resolvedCategoryTitle =
+    displayedCategoryNames.length > 1
+      ? `Categorias: ${displayedCategoryNames.join(', ')}`
+      : `Categoria: ${resolvedCategoryLabel}`;
 
   const rawProductPrice = parsePriceValue(product.price);
 
@@ -140,10 +167,10 @@ export function ProductCard({
           </span>
         )}
 
-        {resolvedCategoryName && (
-          <div className={styles.categoryBadge} title={`Categoria: ${resolvedCategoryName}`}>
+        {resolvedCategoryLabel && (
+          <div className={styles.categoryBadge} title={resolvedCategoryTitle}>
             <Tag size={10} className={styles.categoryIcon} />
-            <span>{resolvedCategoryName}</span>
+            <span>{resolvedCategoryLabel}</span>
           </div>
         )}
       </div>

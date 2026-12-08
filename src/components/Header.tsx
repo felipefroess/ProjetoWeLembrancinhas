@@ -16,6 +16,8 @@ import { STORE_CONFIG, PRODUCTS } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
 import { Product, Category, CategoryId } from '@/types';
 import {
+  getProductCategoryNames,
+  matchesCategoryLabel,
   matchesProductSearch,
   normalizeSearchText,
   resolveVariationForContext,
@@ -93,7 +95,7 @@ export function Header({
     const q = normalizeSearchText(searchQuery);
     if (!q) return [];
     return categories
-      .filter((c) => c.id !== 'todos' && normalizeSearchText(c.name).includes(q))
+      .filter((c) => c.id !== 'todos' && matchesCategoryLabel(c.name, q))
       .slice(0, 3);
   }, [categories, searchQuery]);
 
@@ -237,8 +239,20 @@ export function Header({
                 {matchedProducts.map((p) => {
                   const { variation: matchedVar, displayCategoryId } =
                     resolveVariationForContext(p, 'todos', searchQuery, categoryNameMap);
-                  const categoryName =
-                    categoryNameMap.get(displayCategoryId) || displayCategoryId;
+                  const allCategoryNames = getProductCategoryNames(
+                    p,
+                    categoryNameMap,
+                    displayCategoryId
+                  );
+                  const MAX_VISIBLE_CATEGORIES = 3;
+                  const visibleCategories = allCategoryNames.slice(
+                    0,
+                    MAX_VISIBLE_CATEGORIES
+                  );
+                  const extraCategoriesCount = Math.max(
+                    0,
+                    allCategoryNames.length - MAX_VISIBLE_CATEGORIES
+                  );
                   const thumbImage =
                     (matchedVar?.images && matchedVar.images.length > 0
                       ? matchedVar.images[0]
@@ -265,7 +279,30 @@ export function Header({
                       <div className={styles.dropdownInfo}>
                         <h4 className={styles.dropdownTitle}>{p.name}</h4>
                         <div className={styles.dropdownMeta}>
-                          <span className={styles.dropdownCategory}>{categoryName}</span>
+                          {visibleCategories.length > 0 && (
+                            <div
+                              className={styles.dropdownCategories}
+                              title={
+                                allCategoryNames.length > 1
+                                  ? `Categorias: ${allCategoryNames.join(', ')}`
+                                  : allCategoryNames[0]
+                              }
+                            >
+                              {visibleCategories.map((catName) => (
+                                <span
+                                  key={catName}
+                                  className={styles.dropdownCategory}
+                                >
+                                  {catName}
+                                </span>
+                              ))}
+                              {extraCategoriesCount > 0 && (
+                                <span className={styles.dropdownCategoryMore}>
+                                  +{extraCategoriesCount}
+                                </span>
+                              )}
+                            </div>
+                          )}
                           <span className={styles.dropdownPrice}>{priceFormatted}</span>
                         </div>
                       </div>

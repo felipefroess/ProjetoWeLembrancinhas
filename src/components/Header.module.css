@@ -480,22 +480,48 @@
 .dropdownMeta {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
   font-size: 0.75rem;
+}
+
+.dropdownCategories {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .dropdownCategory {
   color: #8C7A6B;
   background-color: #F5EDE4;
-  padding: 0.1rem 0.4rem;
+  padding: 0.1rem 0.45rem;
   border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownCategoryMore {
+  color: #6D4C3D;
+  background-color: #EFE5D8;
+  padding: 0.1rem 0.38rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .dropdownPrice {
   color: #6D4C3D;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .dropdownAction {
