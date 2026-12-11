@@ -456,6 +456,59 @@ export function StorefrontHome({
           </div>
         </div>
 
+        {(selectedCategory !== "todos" ||
+          selectedMaxPrice !== null ||
+          searchQuery.trim().length > 0) && (
+          <div className={styles.activeFiltersRow}>
+            {selectedCategory !== "todos" && (
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("todos")}
+                className={styles.activeFilterChip}
+                title="Remover filtro de categoria"
+              >
+                <span>
+                  {categoryNameMap.get(selectedCategory) || selectedCategory}
+                </span>
+                <X size={12} aria-hidden="true" />
+              </button>
+            )}
+            {selectedMaxPrice !== null && (
+              <button
+                type="button"
+                onClick={() => setSelectedMaxPrice(null)}
+                className={styles.activeFilterChip}
+                title="Remover filtro de preço"
+              >
+                <span>Até R$ {selectedMaxPrice}</span>
+                <X size={12} aria-hidden="true" />
+              </button>
+            )}
+            {searchQuery.trim().length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className={styles.activeFilterChip}
+                title="Limpar busca"
+              >
+                <span>&ldquo;{searchQuery.trim()}&rdquo;</span>
+                <X size={12} aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory("todos");
+                setSelectedMaxPrice(null);
+                setSearchQuery("");
+              }}
+              className={styles.clearAllFiltersLink}
+            >
+              Limpar tudo
+            </button>
+          </div>
+        )}
+
         {filteredProducts.length > 0 ? (
           <div className={gridClass}>
             {filteredProducts.map((product, index) => {

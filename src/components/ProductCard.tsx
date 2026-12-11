@@ -123,8 +123,8 @@ export function ProductCard({
 
   const resolvedCategoryLabel =
     displayedCategoryNames.length <= 2
-      ? displayedCategoryNames.join(' • ')
-      : `${displayedCategoryNames.slice(0, 2).join(' • ')} +${displayedCategoryNames.length - 2}`;
+      ? displayedCategoryNames.join(', ')
+      : `${displayedCategoryNames.slice(0, 2).join(', ')} +${displayedCategoryNames.length - 2}`;
 
   const resolvedCategoryTitle =
     displayedCategoryNames.length > 1

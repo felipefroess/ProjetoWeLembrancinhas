@@ -189,6 +189,9 @@ export function HeroBanner({
                           className={styles.polaroidImg}
                         />
                       </span>
+                      <span className={styles.polaroidCaption}>
+                        {product.name}
+                      </span>
                     </button>
                   );
                 })}

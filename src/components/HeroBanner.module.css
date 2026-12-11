@@ -396,7 +396,7 @@
 .polaroidCard {
   position: relative;
   background-color: #FFFFFF;
-  padding: 0.3rem 0.3rem 0.95rem;
+  padding: 0.3rem 0.3rem 1.25rem;
   border-radius: 0.2rem;
   border: 1px solid rgba(218, 207, 191, 0.55);
   box-shadow: 0 10px 22px rgba(70, 45, 31, 0.14);
@@ -410,21 +410,21 @@
 
 @media (min-width: 640px) {
   .polaroidCard {
-    padding: 0.4rem 0.4rem 1.25rem;
+    padding: 0.4rem 0.4rem 1.55rem;
     max-width: 9.75rem;
   }
 }
 
 @media (min-width: 768px) {
   .polaroidCard {
-    padding: 0.45rem 0.45rem 1.45rem;
+    padding: 0.45rem 0.45rem 1.75rem;
     max-width: 10.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .polaroidCard {
-    padding: 0.5rem 0.5rem 1.65rem;
+    padding: 0.5rem 0.5rem 1.95rem;
     max-width: 12.25rem;
   }
 }
@@ -479,6 +479,55 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.polaroidCaption {
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: 0.22rem;
+  font-family: var(--font-logo-serif), Georgia, serif;
+  font-style: normal;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  color: #6D4C3D;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.polaroidThird .polaroidCaption {
+  left: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .polaroidCaption {
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.34rem;
+    font-size: 0.72rem;
+  }
+
+  .polaroidThird .polaroidCaption {
+    left: 0.9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .polaroidCaption {
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.44rem;
+    font-size: 0.8125rem;
+  }
+
+  .polaroidThird .polaroidCaption {
+    left: 1.05rem;
+  }
 }
 
 /* Fita washi listrada no topo de cada polaroid */
