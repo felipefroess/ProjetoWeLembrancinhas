@@ -74,7 +74,7 @@ input:not([type]),
 textarea,
 [contenteditable="true"] {
   caret-color: #3E2E25;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%232D231E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='18' viewBox='0 0 17 18'%3E%3Cpath d='M5.5 2.5h2l1 1 1-1h2M8.5 3.5v11M5.5 15.5h2l1-1 1 1h2' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M5.5 2.5h2l1 1 1-1h2M8.5 3.5v11M5.5 15.5h2l1-1 1 1h2' fill='none' stroke='%23111111' stroke-width='1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") 8 9, text;
 }
 
 img {
