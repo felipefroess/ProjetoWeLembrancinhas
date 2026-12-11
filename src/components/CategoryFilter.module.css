@@ -23,30 +23,6 @@
   }
 }
 
-.decorBlobLeft,
-.decorBlobRight {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.decorBlobLeft {
-  width: 12rem;
-  height: 12rem;
-  left: -3rem;
-  top: -3.5rem;
-  background: radial-gradient(circle, rgba(226, 200, 174, 0.28) 0%, rgba(226, 200, 174, 0) 70%);
-}
-
-.decorBlobRight {
-  width: 13rem;
-  height: 13rem;
-  right: -3.5rem;
-  bottom: -4.5rem;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
-}
-
 .container {
   position: relative;
   z-index: 1;

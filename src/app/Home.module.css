@@ -33,39 +33,6 @@
   }
 }
 
-.catalogDecorBlobTopLeft,
-.catalogDecorBlobMidRight,
-.catalogDecorBlobBottomLeft {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.catalogDecorBlobTopLeft {
-  width: 18rem;
-  height: 18rem;
-  left: -5rem;
-  top: 1.5rem;
-  background: radial-gradient(circle, rgba(226, 200, 174, 0.28) 0%, rgba(226, 200, 174, 0) 70%);
-}
-
-.catalogDecorBlobMidRight {
-  width: 20rem;
-  height: 20rem;
-  right: -5rem;
-  top: 32%;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
-}
-
-.catalogDecorBlobBottomLeft {
-  width: 18rem;
-  height: 18rem;
-  left: -4rem;
-  bottom: 2rem;
-  background: radial-gradient(circle, rgba(226, 200, 174, 0.24) 0%, rgba(226, 200, 174, 0) 70%);
-}
-
 .catalogSparkleTopLeft,
 .catalogHeartTopRight,
 .catalogSparkleBottomRight {

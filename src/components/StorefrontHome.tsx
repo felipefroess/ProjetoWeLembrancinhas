@@ -325,10 +325,6 @@ export function StorefrontHome({
       </div>
 
       <section className={styles.catalogSection}>
-        <div className={styles.catalogDecorBlobTopLeft} aria-hidden="true" />
-        <div className={styles.catalogDecorBlobMidRight} aria-hidden="true" />
-        <div className={styles.catalogDecorBlobBottomLeft} aria-hidden="true" />
-
         <main className={styles.mainCatalog}>
           <svg
             className={styles.catalogSparkleTopLeft}

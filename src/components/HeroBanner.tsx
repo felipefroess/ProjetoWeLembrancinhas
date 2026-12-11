@@ -222,9 +222,6 @@ export function HeroBanner({
 
       {/* Como funciona */}
       <div className={styles.stepsWrapper}>
-        <div className={styles.stepsDecorBlobLeft} aria-hidden="true" />
-        <div className={styles.stepsDecorBlobRight} aria-hidden="true" />
-
         <div className={styles.stepsSection}>
           <svg
             className={styles.stepsSparkleTopLeft}

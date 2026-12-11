@@ -172,8 +172,6 @@ export function CategoryFilter({
 
   return (
     <div className={styles.filterSection}>
-      <div className={styles.decorBlobLeft} aria-hidden="true" />
-      <div className={styles.decorBlobRight} aria-hidden="true" />
       <div className={styles.container}>
         <svg
           className={styles.decorSparkleLeft}

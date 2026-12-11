@@ -567,30 +567,6 @@
   }
 }
 
-.stepsDecorBlobLeft,
-.stepsDecorBlobRight {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.stepsDecorBlobLeft {
-  width: 14rem;
-  height: 14rem;
-  left: -3.5rem;
-  top: 0.5rem;
-  background: radial-gradient(circle, rgba(226, 200, 174, 0.34) 0%, rgba(226, 200, 174, 0) 70%);
-}
-
-.stepsDecorBlobRight {
-  width: 15rem;
-  height: 15rem;
-  right: -3.5rem;
-  bottom: -1rem;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 70%);
-}
-
 .stepsSection {
   position: relative;
   z-index: 1;
