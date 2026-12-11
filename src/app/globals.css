@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 :root {
+  color-scheme: light;
   --background: #FAF7F2;
   --foreground: #2D231E;
   --font-serif: var(--font-sans);
@@ -60,6 +61,20 @@ input, textarea, select, [contenteditable="true"] {
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+input[type="url"],
+input:not([type]),
+textarea,
+[contenteditable="true"] {
+  caret-color: #3E2E25;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%232D231E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text;
 }
 
 img {
