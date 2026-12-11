@@ -289,14 +289,48 @@
   background-color: #5A3E31;
 }
 
+.imageShimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #F2E8DC 0%,
+    #FBF6EE 50%,
+    #F2E8DC 100%
+  );
+  background-size: 200% 100%;
+  animation: modalShimmer 1.25s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes modalShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .productMainImg {
+  position: relative;
+  z-index: 2;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 0.625rem;
-  transition: transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.productMainImgLoading {
+  opacity: 0;
+}
+
+.productMainImgLoaded {
+  opacity: 1;
 }
 
 .thumbnailsRow {
@@ -356,7 +390,7 @@
 }
 
 .productTitle {
-  font-family: var(--font-roboto);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1rem;
   color: #2D231E;

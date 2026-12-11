@@ -72,6 +72,18 @@ export function Header({
   const currentInstagram = settings.instagram || STORE_CONFIG.instagram;
   const currentInstagramUrl = settings.instagramUrl || STORE_CONFIG.instagramUrl;
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isCartBumping, setIsCartBumping] = useState(false);
+  const prevTotalItemsRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (prevTotalItemsRef.current !== null && totalItems > prevTotalItemsRef.current) {
+      setIsCartBumping(true);
+      const timer = setTimeout(() => setIsCartBumping(false), 550);
+      prevTotalItemsRef.current = totalItems;
+      return () => clearTimeout(timer);
+    }
+    prevTotalItemsRef.current = totalItems;
+  }, [totalItems]);
 
   const desktopSearchRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
@@ -311,12 +323,21 @@ export function Header({
                       role="button"
                       tabIndex={0}
                     >
-                      <img
-                        src={thumbImage}
-                        alt={p.name}
-                        className={styles.dropdownThumb}
-                        loading="lazy"
-                      />
+                      <div className={styles.dropdownThumbWrap}>
+                        <img
+                          src={thumbImage}
+                          alt={p.name}
+                          className={styles.dropdownThumb}
+                          loading="lazy"
+                          onLoad={(e) => e.currentTarget.classList.add(styles.dropdownThumbLoaded)}
+                          onError={(e) => e.currentTarget.classList.add(styles.dropdownThumbLoaded)}
+                          ref={(img) => {
+                            if (img && img.complete && img.naturalWidth > 0) {
+                              img.classList.add(styles.dropdownThumbLoaded);
+                            }
+                          }}
+                        />
+                      </div>
                       <div className={styles.dropdownInfo}>
                         <h4 className={styles.dropdownTitle}>{p.name}</h4>
                         <div className={styles.dropdownMeta}>
@@ -441,13 +462,17 @@ export function Header({
 
               <button
                 onClick={openCart}
-                className={styles.cartButton}
+                className={`${styles.cartButton} ${isCartBumping ? styles.cartButtonBump : ''}`}
                 aria-label="Abrir carrinho de compras"
               >
                 <ShoppingBag size={18} />
                 <span className={styles.cartText}>Meu Pedido</span>
                 {totalItems > 0 && (
-                  <span className={styles.cartBadge}>{totalItems}</span>
+                  <span
+                    className={`${styles.cartBadge} ${isCartBumping ? styles.cartBadgeBump : ''}`}
+                  >
+                    {totalItems}
+                  </span>
                 )}
               </button>
             </div>

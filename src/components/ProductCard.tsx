@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { CategoryId, Product, ProductVariation } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { Tag, Heart, Layers } from 'lucide-react';
@@ -21,6 +21,7 @@ interface ProductCardProps {
   categoryNameMap?: Map<string, string>;
   activeCategoryId?: CategoryId;
   preferredVariationId?: string;
+  revealIndex?: number;
 }
 
 export function ProductCard({
@@ -31,8 +32,13 @@ export function ProductCard({
   categoryNameMap,
   activeCategoryId,
   preferredVariationId,
+  revealIndex = 0,
 }: ProductCardProps) {
   const { openCustomizationModal } = useCart();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const visibleVariations = getVariationsForCategory(
     product,
     activeCategoryId,
@@ -62,6 +68,37 @@ export function ProductCard({
     (selectedVariation?.images && selectedVariation.images.length > 0
       ? selectedVariation.images[0]
       : selectedVariation?.image) || product.image;
+
+  const isImageLoaded = loadedSrc === currentImage;
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoadedSrc(currentImage);
+    }
+  }, [currentImage]);
+
+  useEffect(() => {
+    if (isVisible) return;
+    const node = cardRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: '40px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   const fallbackPrimaryCategory =
     categoryName ||
@@ -114,7 +151,6 @@ export function ProductCard({
   const lowestTierPrice = validDiscounts.length > 0
     ? Math.min(...validDiscounts.map((d) => d.price))
     : null;
-  const hasQuantityDiscounts = validDiscounts.length > 0;
 
   const formattedPrice = (Number(displayPrice) || 0).toLocaleString('pt-BR', {
     style: 'currency',
@@ -136,7 +172,15 @@ export function ProductCard({
   };
 
   return (
-    <div className={styles.productCard}>
+    <div
+      ref={cardRef}
+      className={`${styles.productCard} ${
+        isVisible ? styles.productCardVisible : styles.productCardHidden
+      }`}
+      style={{
+        transitionDelay: isVisible ? `${Math.min(revealIndex % 4, 3) * 55}ms` : '0ms',
+      }}
+    >
       <div
         className={styles.imageContainer}
         onClick={handleOpenModal}
@@ -150,22 +194,23 @@ export function ProductCard({
         }}
         title={`Clique para personalizar ${product.name}`}
       >
+        {!isImageLoaded && <div className={styles.imageShimmer} aria-hidden="true" />}
         <img
+          ref={imgRef}
           src={currentImage}
           alt={selectedVariation ? `${product.name} - ${selectedVariation.name}` : product.name}
-          className={styles.mainImage}
+          className={`${styles.mainImage} ${
+            isImageLoaded ? styles.mainImageLoaded : styles.mainImageLoading
+          }`}
           loading="lazy"
+          onLoad={() => setLoadedSrc(currentImage)}
+          onError={() => setLoadedSrc(currentImage)}
         />
 
         <div className={styles.badgesWrapper}>
           {(isMostRequested || product.isBestSeller) && (
             <span className={styles.popularBadge}>
               Mais Vendido
-            </span>
-          )}
-          {hasQuantityDiscounts && (
-            <span className={styles.wholesaleBadge}>
-              Atacado
             </span>
           )}
           {product.minQuantity > 1 && (

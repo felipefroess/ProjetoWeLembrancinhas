@@ -1,16 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-
 :root {
   color-scheme: light;
   --background: #FAF7F2;
   --foreground: #2D231E;
-  --font-serif: var(--font-sans);
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-roboto: 'Roboto', sans-serif;
-  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
-  --font-playfair: 'Playfair Display', Georgia, serif;
-  --font-logo-script: var(--font-dancing), 'Dancing Script', cursive;
-  --font-logo-serif: var(--font-lora), 'Lora', Georgia, serif;
+  --font-jakarta: var(--font-sans);
+  --font-roboto: var(--font-sans);
+  --font-logo-script: var(--font-dancing), cursive;
+  --font-logo-serif: var(--font-lora), Georgia, serif;
   --color-brand-primary: #6D4C3D;
   --color-brand-accent: #C89B6D;
   --color-brand-gold: #D4AF37;
@@ -100,11 +95,17 @@ a {
   text-decoration: none;
 }
 
-a:focus,
-a:focus-visible,
-button:focus,
-button:focus-visible {
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
   outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #C89B6D;
+  outline-offset: 2px;
 }
 
 @keyframes slideLeft {

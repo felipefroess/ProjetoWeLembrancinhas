@@ -458,7 +458,7 @@ export function StorefrontHome({
 
         {filteredProducts.length > 0 ? (
           <div className={gridClass}>
-            {filteredProducts.map((product) => {
+            {filteredProducts.map((product, index) => {
               const {
                 variation: matchedVar,
                 displayCategoryId,
@@ -495,6 +495,7 @@ export function StorefrontHome({
                   categoryNameMap={categoryNameMap}
                   activeCategoryId={activeCategoryForCard}
                   preferredVariationId={matchedVar?.id}
+                  revealIndex={index}
                   isMostRequested={product.id === mostRequestedProductId || Boolean(product.isBestSeller)}
                 />
               );

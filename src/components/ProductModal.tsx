@@ -39,6 +39,8 @@ export function ProductModal({ categoryNameMap }: ProductModalProps = {}) {
   const [ribbonColor, setRibbonColor] = useState('');
   const [notes, setNotes] = useState('');
   const [selectedImage, setSelectedImage] = useState<string>('');
+  const [loadedMainImageSrc, setLoadedMainImageSrc] = useState<string | null>(null);
+  const mainImgRef = useRef<HTMLImageElement>(null);
   const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
   const [customFieldValues, setCustomFieldValues] = useState<Record<string, string>>({});
   const [missingFields, setMissingFields] = useState<Record<string, boolean>>({});
@@ -159,6 +161,16 @@ export function ProductModal({ categoryNameMap }: ProductModalProps = {}) {
       container.removeEventListener('wheel', handleWheel);
     };
   }, [isCustomizingModalOpen]);
+
+  const activeMainImage = selectedImage || product?.image || '';
+  const isMainImageLoaded = Boolean(activeMainImage && loadedMainImageSrc === activeMainImage);
+
+  useEffect(() => {
+    const img = mainImgRef.current;
+    if (activeMainImage && img && img.complete && img.naturalWidth > 0) {
+      setLoadedMainImageSrc(activeMainImage);
+    }
+  }, [activeMainImage]);
 
   if (!isCustomizingModalOpen || !product) {
     return null;
@@ -462,15 +474,21 @@ export function ProductModal({ categoryNameMap }: ProductModalProps = {}) {
                     cursor: scale > 1 ? (isDraggingRef.current ? 'grabbing' : 'grab') : 'default'
                   }}
                 >
+                  {!isMainImageLoaded && <div className={styles.imageShimmer} aria-hidden="true" />}
                   <img
-                    src={selectedImage || product.image}
+                    ref={mainImgRef}
+                    src={activeMainImage}
                     alt={product.name}
-                    className={styles.productMainImg}
+                    className={`${styles.productMainImg} ${
+                      isMainImageLoaded ? styles.productMainImgLoaded : styles.productMainImgLoading
+                    }`}
                     onDoubleClick={handleDoubleClick}
+                    onLoad={() => setLoadedMainImageSrc(activeMainImage)}
+                    onError={() => setLoadedMainImageSrc(activeMainImage)}
                     style={{
                       cursor: scale > 1 ? (isDraggingRef.current ? 'grabbing' : 'grab') : 'zoom-in',
                       transform: `scale(${scale}) translate(${position.x / scale}px, ${position.y / scale}px)`,
-                      transition: scale === 1 ? 'transform 0.25s ease' : 'none',
+                      transition: scale === 1 ? 'opacity 0.3s ease, transform 0.25s ease' : 'opacity 0.3s ease',
                     }}
                     draggable={false}
                   />
