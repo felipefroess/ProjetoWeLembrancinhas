@@ -152,9 +152,9 @@ export function ProductCard({
     ? Math.min(...validDiscounts.map((d) => d.price))
     : null;
 
-  const formattedPrice = (Number(displayPrice) || 0).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
+  const formattedPriceNumber = (Number(displayPrice) || 0).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
 
   const displayDescription =
@@ -289,7 +289,8 @@ export function ProductCard({
                 : (hasVaryingPrices ? `A partir de / ${product.unit}` : `Valor por ${product.unit}`)}
             </span>
             <span className={styles.priceValue}>
-              {formattedPrice}
+              <span className={styles.priceCurrency}>R$</span>
+              <span>{formattedPriceNumber}</span>
             </span>
             {Boolean(lowestTierPrice && lowestTierPrice < displayPrice) && (
               <span className={styles.wholesaleNote}>

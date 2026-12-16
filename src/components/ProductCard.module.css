@@ -466,15 +466,30 @@
 
 .priceValue {
   font-family: var(--font-jakarta, var(--font-sans, 'Plus Jakarta Sans', sans-serif));
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
   color: #6D4C3D;
-  line-height: 1.25;
+  line-height: 1.2;
+}
+
+.priceCurrency {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: inherit;
 }
 
 @media (min-width: 640px) {
   .priceValue {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
+  }
+
+  .priceCurrency {
+    font-size: 0.875rem;
   }
 }
 
