@@ -544,24 +544,6 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
           <h2 className={styles.ordersHeading}>
             <ClipboardList size={26} color="#6D4C3D" />
             <span>Gestão de Pedidos & Fila de Produção</span>
-            <span
-              style={{
-                fontSize: '0.72rem',
-                fontWeight: 600,
-                padding: '0.2rem 0.6rem',
-                borderRadius: '999px',
-                background: dataSource === 'neon' ? '#DCFCE7' : '#FEF3C7',
-                color: dataSource === 'neon' ? '#166534' : '#92400E',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                marginLeft: '0.5rem',
-                verticalAlign: 'middle',
-              }}
-              title={dataSource === 'neon' ? 'Conectado e sincronizado com o PostgreSQL Neon' : 'Usando armazenamento local com redundância'}
-            >
-              <span/>
-            </span>
           </h2>
           <p className={styles.ordersSubheading}>
             Acompanhe cada etapa de fabricação, consulte a personalização em 1 clique e notifique clientes pelo WhatsApp.
@@ -661,7 +643,7 @@ export default function OrdersProductionTab({ onOrderCountChange, onNavigateToCu
           <Search size={16} className={styles.ordersSearchIcon} />
           <input
             type="text"
-            placeholder="Buscar por cliente, telefone, modelo ou código..."
+            placeholder="Buscar por cliente"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={styles.ordersSearchInput}
