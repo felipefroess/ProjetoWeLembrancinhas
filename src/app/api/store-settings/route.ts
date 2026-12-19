@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       settings: result.settings,
-      message: 'Configurações da loja atualizadas com sucesso!',
+      message: result.warning || 'Configurações da loja atualizadas com sucesso!',
     });
   } catch (error) {
     console.error('Erro na API de store-settings (POST):', error);

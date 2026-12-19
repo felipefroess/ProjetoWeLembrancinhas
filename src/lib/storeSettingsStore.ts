@@ -13,6 +13,8 @@ const STATUS_FILE = path.join(process.cwd(), 'src', 'data', 'store-status.json')
 const SETTINGS_ROW_ID = 'main';
 const STATUS_ROW_ID = 'status';
 
+let memoryFallbackSettings: StoreSettings | null = null;
+
 export function isMaintenanceEnvActive(): boolean {
   const val = (process.env.MAINTENANCE_MODE || process.env.NEXT_PUBLIC_MAINTENANCE_MODE || '')
     .trim()
@@ -124,13 +126,13 @@ export async function getStoreSettings(): Promise<StoreSettings> {
     }
   }
 
-  return readLocalSettings();
+  return memoryFallbackSettings || readLocalSettings();
 }
 
 export async function updateStoreSettings(
   updates: Partial<StoreSettings>,
   applyLeadTimeToAllProducts = false
-): Promise<{ success: boolean; settings: StoreSettings; error?: string }> {
+): Promise<{ success: boolean; settings: StoreSettings; error?: string; warning?: string }> {
   try {
     const current = await getStoreSettings();
 
@@ -168,6 +170,8 @@ export async function updateStoreSettings(
       },
     };
 
+    let dbWarning: string | undefined;
+
     if (isDbConfigured()) {
       const nowIso = new Date().toISOString();
       const payload = JSON.stringify(updatedSettings);
@@ -180,22 +184,20 @@ export async function updateStoreSettings(
           SET data = ${payload}::jsonb, updated_at = ${nowIso}
         `;
       } catch (error) {
-        console.error('Erro ao salvar ajustes no Neon:', error);
-        return {
-          success: false,
-          settings: current,
-          error: 'Erro ao gravar configurações no Neon.',
-        };
+        console.error('Erro ao salvar ajustes no Neon, salvando em fallback local:', error);
+        dbWarning =
+          'Salvo temporariamente no servidor (Neon indisponível). Para manter após reinícios, use MAINTENANCE_MODE=true no Render.';
       }
     }
 
+    memoryFallbackSettings = updatedSettings;
     writeLocalSettings(updatedSettings);
 
-    if (applyLeadTimeToAllProducts && updatedSettings.defaultLeadTimeDays) {
+    if (applyLeadTimeToAllProducts && updatedSettings.defaultLeadTimeDays && !dbWarning) {
       await updateAllCustomProductsLeadTime(updatedSettings.defaultLeadTimeDays);
     }
 
-    return { success: true, settings: updatedSettings };
+    return { success: true, settings: updatedSettings, warning: dbWarning };
   } catch (error) {
     console.error('Erro ao salvar configurações da loja:', error);
     return {
