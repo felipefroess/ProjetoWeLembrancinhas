@@ -13,6 +13,13 @@ const STATUS_FILE = path.join(process.cwd(), 'src', 'data', 'store-status.json')
 const SETTINGS_ROW_ID = 'main';
 const STATUS_ROW_ID = 'status';
 
+export function isMaintenanceEnvActive(): boolean {
+  const val = (process.env.MAINTENANCE_MODE || process.env.NEXT_PUBLIC_MAINTENANCE_MODE || '')
+    .trim()
+    .toLowerCase();
+  return val === 'true' || val === '1';
+}
+
 function mergeSettings(raw: Partial<StoreSettings> | null | undefined): StoreSettings {
   if (!raw || typeof raw !== 'object') return DEFAULT_SETTINGS;
   return {
@@ -21,6 +28,10 @@ function mergeSettings(raw: Partial<StoreSettings> | null | undefined): StoreSet
     topBanner: {
       ...DEFAULT_SETTINGS.topBanner,
       ...(raw.topBanner || {}),
+    },
+    maintenance: {
+      ...(DEFAULT_SETTINGS.maintenance || { enabled: false, message: '' }),
+      ...(raw.maintenance || {}),
     },
   };
 }
@@ -150,6 +161,10 @@ export async function updateStoreSettings(
       topBanner: {
         ...current.topBanner,
         ...(updates.topBanner || {}),
+      },
+      maintenance: {
+        ...(current.maintenance || DEFAULT_SETTINGS.maintenance!),
+        ...(updates.maintenance || {}),
       },
     };
 

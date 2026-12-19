@@ -6,6 +6,7 @@ import { StoreSettings, DEFAULT_SETTINGS } from '@/types/storeSettings';
 interface StoreSettingsContextType {
   settings: StoreSettings;
   loading: boolean;
+  envMaintenanceActive: boolean;
   refreshSettings: () => Promise<void>;
   updateSettings: (
     updates: Partial<StoreSettings>,
@@ -26,6 +27,9 @@ export function StoreSettingsProvider({
 }) {
   const [settings, setSettings] = useState<StoreSettings>(initialSettings || DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(!initialSettings);
+  const [envMaintenanceActive, setEnvMaintenanceActive] = useState(
+    (process.env.NEXT_PUBLIC_MAINTENANCE_MODE || '').trim().toLowerCase() === 'true'
+  );
 
   const fetchSettings = useCallback(async () => {
     try {
@@ -33,6 +37,9 @@ export function StoreSettingsProvider({
       const data = await res.json();
       if (data.success && data.settings) {
         setSettings(data.settings);
+        if (typeof data.envMaintenanceActive === 'boolean') {
+          setEnvMaintenanceActive(data.envMaintenanceActive);
+        }
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify(data.settings));
         } catch {}
@@ -94,6 +101,7 @@ export function StoreSettingsProvider({
       value={{
         settings,
         loading,
+        envMaintenanceActive,
         refreshSettings: fetchSettings,
         updateSettings,
       }}
@@ -109,6 +117,7 @@ export function useStoreSettings() {
     return {
       settings: DEFAULT_SETTINGS,
       loading: false,
+      envMaintenanceActive: false,
       refreshSettings: async () => {},
       updateSettings: async () => ({ success: false, error: 'Provider não configurado.' }),
     };

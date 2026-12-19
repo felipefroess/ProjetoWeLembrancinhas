@@ -11,6 +11,8 @@ import { CheckoutModal } from "@/components/CheckoutModal";
 import { WhatsappButton } from "@/components/WhatsappButton";
 import { Footer } from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
+import { MaintenanceScreen } from "@/components/MaintenanceScreen";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
 import {
@@ -47,13 +49,16 @@ const PRICE_FILTER_OPTIONS: { label: string; maxPrice: number | null }[] = [
 interface StorefrontHomeProps {
   initialProductId?: string;
   initialModelName?: string;
+  forceMaintenance?: boolean;
 }
 
 export function StorefrontHome({
   initialProductId,
   initialModelName,
+  forceMaintenance = false,
 }: StorefrontHomeProps) {
   const { openCustomizationModal } = useCart();
+  const { settings, envMaintenanceActive } = useStoreSettings();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("todos");
   const [selectedMaxPrice, setSelectedMaxPrice] = useState<number | null>(null);
   const [isPriceMenuOpen, setIsPriceMenuOpen] = useState(false);
@@ -298,6 +303,13 @@ export function StorefrontHome({
       : filteredProducts.length === 2
         ? styles.productsGridDouble
         : styles.productsGridMulti;
+
+  const isMaintenanceMode =
+    forceMaintenance || envMaintenanceActive || Boolean(settings.maintenance?.enabled);
+
+  if (isMaintenanceMode) {
+    return <MaintenanceScreen />;
+  }
 
   return (
     <div className={styles.pageWrapper}>

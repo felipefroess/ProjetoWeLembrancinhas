@@ -14,7 +14,8 @@ Save,
   RefreshCw,
   Store,
   Calendar,
-  Gift
+  Gift,
+  Wrench
 } from 'lucide-react';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { DEFAULT_SETTINGS } from '@/types/storeSettings';
@@ -38,7 +39,12 @@ const COLOR_PRESETS = [
 ];
 
 export default function StoreSettingsTab() {
-  const { settings, loading, updateSettings } = useStoreSettings();
+  const { settings, loading, envMaintenanceActive, updateSettings } = useStoreSettings();
+
+  const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
+  const [maintenanceMessage, setMaintenanceMessage] = useState(
+    DEFAULT_SETTINGS.maintenance?.message || ''
+  );
 
   const [bannerEnabled, setBannerEnabled] = useState(true);
   const [bannerText, setBannerText] = useState('');
@@ -59,6 +65,11 @@ export default function StoreSettingsTab() {
 
   useEffect(() => {
     if (settings) {
+      setMaintenanceEnabled(Boolean(settings.maintenance?.enabled));
+      setMaintenanceMessage(
+        settings.maintenance?.message || DEFAULT_SETTINGS.maintenance?.message || ''
+      );
+
       setBannerEnabled(settings.topBanner?.enabled ?? true);
       setBannerText(settings.topBanner?.text || DEFAULT_SETTINGS.topBanner.text || '');
       setBannerLink(settings.topBanner?.link || '#catalogo');
@@ -95,6 +106,13 @@ export default function StoreSettingsTab() {
           bgColor: bannerBgColor,
           textColor: bannerTextColor,
         },
+        maintenance: {
+          enabled: maintenanceEnabled,
+          message:
+            maintenanceMessage.trim() ||
+            DEFAULT_SETTINGS.maintenance?.message ||
+            'Estamos preparando novidades e melhorias para deixar nossa loja ainda mais especial. Voltamos em breve!',
+        },
       },
       applyLeadTimeToAllProducts
     );
@@ -114,6 +132,39 @@ export default function StoreSettingsTab() {
       setFeedback({
         type: 'error',
         message: res.error || 'Erro ao salvar configurações.',
+      });
+    }
+  };
+
+  const handleToggleMaintenance = async (nextEnabled: boolean) => {
+    setMaintenanceEnabled(nextEnabled);
+    setSaving(true);
+    setFeedback(null);
+
+    const res = await updateSettings({
+      maintenance: {
+        enabled: nextEnabled,
+        message:
+          maintenanceMessage.trim() ||
+          DEFAULT_SETTINGS.maintenance?.message ||
+          'Estamos preparando novidades e melhorias para deixar nossa loja ainda mais especial. Voltamos em breve!',
+      },
+    });
+
+    setSaving(false);
+    if (res.success) {
+      setFeedback({
+        type: 'success',
+        message: nextEnabled
+          ? 'Modo Manutenção ativado! Os clientes agora veem o aviso de manutenção.'
+          : 'Modo Manutenção desativado! A loja está no ar novamente.',
+      });
+      setTimeout(() => setFeedback(null), 4000);
+    } else {
+      setMaintenanceEnabled(!nextEnabled);
+      setFeedback({
+        type: 'error',
+        message: res.error || 'Erro ao alterar o modo manutenção.',
       });
     }
   };
@@ -174,6 +225,74 @@ export default function StoreSettingsTab() {
           <span>{feedback.message}</span>
         </div>
       )}
+
+      <div className={styles.settingsCard}>
+        <div className={styles.cardHeader}>
+          <div className={styles.cardHeaderTitle}>
+            <Wrench size={18} className={styles.cardHeaderIcon} />
+            <span>Modo Manutenção do Site</span>
+          </div>
+
+          <label className={styles.switch} title="Ativar ou desativar o modo manutenção">
+            <input
+              type="checkbox"
+              checked={maintenanceEnabled}
+              disabled={saving || loading}
+              onChange={(e) => handleToggleMaintenance(e.target.checked)}
+            />
+            <span className={styles.slider} />
+          </label>
+        </div>
+
+        <div className={styles.cardBody}>
+          {envMaintenanceActive && (
+            <div className={styles.alertError} style={{ marginBottom: '1rem' }}>
+              <AlertCircle size={18} />
+              <span>
+                A variável <strong>MAINTENANCE_MODE=true</strong> está ativa na Vercel/servidor.
+                Enquanto ela estiver ativa, o site permanecerá em manutenção mesmo que o botão abaixo esteja desligado.
+              </span>
+            </div>
+          )}
+
+          <div className={styles.toggleRow}>
+            <div className={styles.toggleLabelBlock}>
+              <span className={styles.toggleTitle}>
+                {maintenanceEnabled ? 'Site em Manutenção (fora do ar para clientes)' : 'Loja Online (no ar normalmente)'}
+              </span>
+              <span className={styles.toggleDesc}>
+                Quando ativado, os visitantes veem a tela de manutenção com botões para WhatsApp e Instagram. Este painel /admin continua funcionando para você voltar o site ao ar.
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: '0.8125rem',
+                fontWeight: 700,
+                color: maintenanceEnabled || envMaintenanceActive ? '#DC2626' : '#10B981',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {maintenanceEnabled || envMaintenanceActive ? 'Em Manutenção' : 'No Ar'}
+            </span>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel}>
+              <span>Mensagem de Manutenção</span>
+              <span className={styles.formHint}>{maintenanceMessage.length}/260 caracteres</span>
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Estamos preparando novidades e melhorias para deixar nossa loja ainda mais especial. Voltamos em breve!"
+              value={maintenanceMessage}
+              onChange={(e) => setMaintenanceMessage(e.target.value)}
+              className={styles.formInput}
+              maxLength={260}
+              style={{ resize: 'vertical', minHeight: '78px' }}
+            />
+          </div>
+        </div>
+      </div>
 
       <div className={styles.settingsCard}>
         <div className={styles.cardHeader}>

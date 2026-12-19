@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getAllProducts } from "@/lib/productsStore";
+import { isMaintenanceEnvActive } from "@/lib/storeSettingsStore";
 import { StorefrontHome } from "@/components/StorefrontHome";
 
 interface ProductPageProps {
@@ -86,7 +87,13 @@ export async function generateMetadata({
 async function ProductPageContent({ params, searchParams }: ProductPageProps) {
   const { id } = await params;
   const { modelo } = await searchParams;
-  return <StorefrontHome initialProductId={id} initialModelName={modelo} />;
+  return (
+    <StorefrontHome
+      initialProductId={id}
+      initialModelName={modelo}
+      forceMaintenance={isMaintenanceEnvActive()}
+    />
+  );
 }
 
 export default function ProductPage(props: ProductPageProps) {

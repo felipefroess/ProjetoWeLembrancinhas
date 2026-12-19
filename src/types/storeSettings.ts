@@ -6,6 +6,11 @@ export interface TopBannerSettings {
   textColor?: string;
 }
 
+export interface MaintenanceSettings {
+  enabled: boolean;
+  message: string;
+}
+
 export interface StoreSettings {
   storeName: string;
   artisanName: string;
@@ -15,6 +20,7 @@ export interface StoreSettings {
   locations: string[];
   defaultLeadTimeDays: number;
   topBanner: TopBannerSettings;
+  maintenance?: MaintenanceSettings;
 }
 
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -31,5 +37,9 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     link: '#catalogo',
     bgColor: '#6D4C3D',
     textColor: '#FFFFFF',
+  },
+  maintenance: {
+    enabled: false,
+    message: 'Estamos preparando novidades e melhorias para deixar nossa loja ainda mais especial. Voltamos em breve!',
   },
 };

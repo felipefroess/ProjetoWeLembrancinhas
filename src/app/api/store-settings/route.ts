@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAuthenticated } from '@/lib/auth';
-import { getStoreSettings, updateStoreSettings } from '@/lib/storeSettingsStore';
+import { getStoreSettings, updateStoreSettings, isMaintenanceEnvActive } from '@/lib/storeSettingsStore';
 
 export async function GET(request: NextRequest) {
   request.nextUrl.searchParams.get('t');
   try {
     const settings = await getStoreSettings();
     return NextResponse.json(
-      { success: true, settings },
+      { success: true, settings, envMaintenanceActive: isMaintenanceEnvActive() },
       {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
